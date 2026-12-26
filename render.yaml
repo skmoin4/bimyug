@@ -8,7 +8,7 @@ services:
     # Dev dependencies (Prisma CLI, TypeScript, Tailwind) are needed to build.
     buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
-    healthCheckPath: /login
+    healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
         value: "22"

@@ -41,4 +41,11 @@ The seed creates `admin@bimyug.com`. Its password comes from `SEED_ADMIN_PASSWOR
 
 Uploaded study files are saved in `storage/uploads` on the server's disk. Render's free plan clears that disk on every restart or redeploy, so attach a persistent disk mounted at `storage` (paid) before relying on uploads.
 
+### Keeping the free service awake
+
+Render's free plan puts a service to sleep after about 15 minutes without requests. Two things prevent that:
+
+- `src/instrumentation.ts` makes the running server request its own `/api/health` every 10 minutes. On Render this needs no setup (it uses `RENDER_EXTERNAL_URL`); elsewhere set `KEEP_ALIVE_URL`. Set `KEEP_ALIVE=off` to disable it.
+- `.github/workflows/keep-alive.yml` pings the same URL from GitHub every 10 minutes and wakes the service if it did sleep. Set the repository variable `APP_URL` to the site address to enable it.
+
 After changing `prisma/schema.prisma`, run `npm run db:push` against the database again.
