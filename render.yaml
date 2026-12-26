@@ -1,0 +1,18 @@
+# Render blueprint: one web service runs the website, both panels and the backend on a single port.
+# MySQL is not offered by Render, so DATABASE_URL points at an external MySQL database.
+services:
+  - type: web
+    name: bimyug
+    runtime: node
+    plan: free
+    # Dev dependencies (Prisma CLI, TypeScript, Tailwind) are needed to build.
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false # paste the MySQL connection URL in the Render dashboard
+      - key: SESSION_SECRET
+        generateValue: true

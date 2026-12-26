@@ -1,0 +1,420 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+  STUDENT
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  FOLLOW_UP
+  CONVERTED
+  LOST
+}
+
+enum BatchStatus {
+  UPCOMING
+  ONGOING
+  COMPLETED
+}
+
+enum EnrollmentStatus {
+  ACTIVE
+  COMPLETED
+  DROPPED
+}
+
+enum JoinRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum SessionType {
+  LIVE
+  OFFLINE
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+}
+
+enum ContentType {
+  VIDEO
+  PDF
+  LINK
+  NOTE
+  FILE
+}
+
+enum PaymentMode {
+  CASH
+  UPI
+  BANK_TRANSFER
+  CARD
+  CHEQUE
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  phone        String?
+  passwordHash String
+  role         Role     @default(STUDENT)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  student       Student?
+  inquiryNotes  InquiryNote[]
+  notices       Notice[]
+  messages      Message[]
+}
+
+model Student {
+  id            Int       @id @default(autoincrement())
+  userId        Int       @unique
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  enrollmentNo  String    @unique
+  dob           DateTime?
+  gender        String?
+  city          String?
+  address       String?   @db.Text
+  qualification String?
+  createdAt     DateTime  @default(now())
+
+  inquiry      Inquiry?
+  enrollments  Enrollment[]
+  attendance   Attendance[]
+  attempts     TestAttempt[]
+  submissions  Submission[]
+  joinRequests JoinRequest[]
+  messages     Message[]
+  oneOnOnes    OneOnOne[]
+}
+
+model Course {
+  id          Int      @id @default(autoincrement())
+  slug        String   @unique
+  title       String
+  discipline  String
+  tagline     String
+  description String   @db.Text
+  duration    String
+  mode        String
+  eligibility String?
+  fee         Int?
+  tools       Json
+  modules     Json
+  published   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  batches   Batch[]
+  inquiries Inquiry[]
+}
+
+model Inquiry {
+  id         Int           @id @default(autoincrement())
+  name       String
+  email      String?
+  phone      String
+  city       String?
+  courseId   Int?
+  course     Course?       @relation(fields: [courseId], references: [id], onDelete: SetNull)
+  source     String        @default("Website")
+  message    String?       @db.Text
+  status     InquiryStatus @default(NEW)
+  followUpAt DateTime?
+  studentId  Int?          @unique
+  student    Student?      @relation(fields: [studentId], references: [id], onDelete: SetNull)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  notes InquiryNote[]
+
+  @@index([status])
+}
+
+model InquiryNote {
+  id        Int      @id @default(autoincrement())
+  inquiryId Int
+  inquiry   Inquiry  @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  authorId  Int?
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+}
+
+model Batch {
+  id        Int         @id @default(autoincrement())
+  name      String
+  code      String      @unique
+  courseId  Int
+  course    Course      @relation(fields: [courseId], references: [id])
+  startDate DateTime
+  endDate   DateTime?
+  timing    String?
+  status    BatchStatus @default(UPCOMING)
+  createdAt DateTime    @default(now())
+
+  enrollments Enrollment[]
+  sessions    ClassSession[]
+  contents    Content[]
+  tests       Test[]
+  assignments Assignment[]
+  notices     Notice[]
+  joinRequests JoinRequest[]
+  subjects    Subject[]
+  messages    Message[]
+}
+
+model JoinRequest {
+  id        Int               @id @default(autoincrement())
+  studentId Int
+  student   Student           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  batchId   Int
+  batch     Batch             @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  status    JoinRequestStatus @default(PENDING)
+  createdAt DateTime          @default(now())
+
+  @@unique([studentId, batchId])
+}
+
+model Enrollment {
+  id         Int              @id @default(autoincrement())
+  studentId  Int
+  student    Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  batchId    Int
+  batch      Batch            @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  status     EnrollmentStatus @default(ACTIVE)
+  totalFee   Int              @default(0)
+  enrolledAt DateTime         @default(now())
+
+  payments    Payment[]
+  installments Installment[]
+  certificate Certificate?
+
+  @@unique([studentId, batchId])
+}
+
+model Payment {
+  id           Int         @id @default(autoincrement())
+  enrollmentId Int
+  enrollment   Enrollment  @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  amount       Int
+  mode         PaymentMode @default(CASH)
+  reference    String?
+  receiptNo    String      @unique
+  paidAt       DateTime    @default(now())
+  note         String?
+}
+
+model ClassSession {
+  id          Int         @id @default(autoincrement())
+  batchId     Int
+  batch       Batch       @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  title       String
+  type        SessionType @default(LIVE)
+  startsAt    DateTime
+  durationMin Int         @default(60)
+  meetingLink String?     @db.Text
+  recordingUrl String?    @db.Text
+  location    String?
+  createdAt   DateTime    @default(now())
+
+  attendance Attendance[]
+}
+
+model Attendance {
+  id        Int              @id @default(autoincrement())
+  sessionId Int
+  session   ClassSession     @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId Int
+  student   Student          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  status    AttendanceStatus
+
+  @@unique([sessionId, studentId])
+}
+
+model Content {
+  id        Int         @id @default(autoincrement())
+  // A null batch means the item lives in the central library.
+  batchId   Int?
+  batch     Batch?      @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  subjectId Int?
+  subject   Subject?    @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  fileKey   String?
+  fileName  String?
+  fileSize  Int?
+  title     String
+  type      ContentType
+  url       String?     @db.Text
+  body      String?     @db.Text
+  folder    String?
+  createdAt DateTime    @default(now())
+}
+
+model Test {
+  id          Int       @id @default(autoincrement())
+  batchId     Int
+  batch       Batch     @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  title       String
+  durationMin Int       @default(30)
+  negativeMark Float    @default(0)
+  subjectId   Int?
+  subject     Subject?  @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  published   Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+
+  questions Question[]
+  attempts  TestAttempt[]
+}
+
+model Question {
+  id           Int    @id @default(autoincrement())
+  testId       Int
+  test         Test   @relation(fields: [testId], references: [id], onDelete: Cascade)
+  text         String @db.Text
+  options      Json
+  correctIndex Int
+  marks        Int    @default(1)
+}
+
+model TestAttempt {
+  id          Int      @id @default(autoincrement())
+  testId      Int
+  test        Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  studentId   Int
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  answers     Json
+  score       Float
+  total       Int
+  startedAt   DateTime @default(now())
+  // Null while the student is still taking the test.
+  submittedAt DateTime?
+
+  @@unique([testId, studentId])
+}
+
+model Assignment {
+  id          Int       @id @default(autoincrement())
+  batchId     Int
+  batch       Batch     @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  title       String
+  description String    @db.Text
+  dueAt       DateTime?
+  maxMarks    Int       @default(100)
+  createdAt   DateTime  @default(now())
+
+  submissions Submission[]
+}
+
+model Submission {
+  id           Int        @id @default(autoincrement())
+  assignmentId Int
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  studentId    Int
+  student      Student    @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  answer       String     @db.Text
+  link         String?    @db.Text
+  marks        Int?
+  feedback     String?    @db.Text
+  submittedAt  DateTime   @default(now())
+
+  @@unique([assignmentId, studentId])
+}
+
+model Notice {
+  id        Int      @id @default(autoincrement())
+  batchId   Int?
+  batch     Batch?   @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  title     String
+  body      String   @db.Text
+  authorId  Int?
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+}
+
+model Certificate {
+  id           Int        @id @default(autoincrement())
+  enrollmentId Int        @unique
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  certNo       String     @unique
+  grade        String?
+  issuedAt     DateTime   @default(now())
+}
+
+model Subject {
+  id      Int    @id @default(autoincrement())
+  batchId Int
+  batch   Batch  @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  name    String
+
+  contents Content[]
+  tests    Test[]
+
+  @@unique([batchId, name])
+}
+
+model Installment {
+  id           Int        @id @default(autoincrement())
+  enrollmentId Int
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  dueDate      DateTime
+  amount       Int
+  note         String?
+}
+
+// A message belongs to exactly one thread: a batch group (batchId) or a
+// direct thread between one student and the institute (studentId).
+model Message {
+  id        Int      @id @default(autoincrement())
+  batchId   Int?
+  batch     Batch?   @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  studentId Int?
+  student   Student? @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  senderId  Int
+  sender    User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  body      String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([batchId, id])
+  @@index([studentId, id])
+}
+
+enum OneOnOneStatus {
+  REQUESTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model OneOnOne {
+  id          Int            @id @default(autoincrement())
+  studentId   Int
+  student     Student        @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  topic       String
+  note        String?        @db.Text
+  scheduledAt DateTime
+  durationMin Int            @default(30)
+  fee         Int            @default(0)
+  paid        Boolean        @default(false)
+  status      OneOnOneStatus @default(REQUESTED)
+  meetingLink String?        @db.Text
+  staffNote   String?        @db.Text
+  createdAt   DateTime       @default(now())
+}
