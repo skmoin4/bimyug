@@ -1,13 +1,13 @@
-/** Title area of an inner page, set out like the head of a drawing sheet. */
+/** Title area of an inner page. */
 export function PageHeader({
-  sheet,
   eyebrow,
   title,
   body,
   aside,
   children,
 }: {
-  sheet: string;
+  /** Kept for callers; no longer shown. */
+  sheet?: string;
   eyebrow: string;
   title: React.ReactNode;
   body?: string;
@@ -15,14 +15,16 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="paper relative overflow-hidden pb-14 pt-[7.5rem] lg:pb-20 lg:pt-36">
+    <section className="ink relative overflow-hidden pb-14 pt-36 lg:pb-20 lg:pt-44">
+      <div className="glow -left-40 -top-40 h-[40rem] w-[40rem]" style={{ "--glow": "#ff3b2f", opacity: 0.22 } as React.CSSProperties} />
+      <div className="glow -right-40 top-10 h-[30rem] w-[30rem]" style={{ "--glow": "#38d6ff", opacity: 0.1 } as React.CSSProperties} />
       <div className="drafting pointer-events-none absolute inset-0" style={{ maskImage: "linear-gradient(90deg, transparent 35%, #000)" }} />
       <div className="relative mx-auto max-w-7xl px-5">
         <div className="sheet">
           <span>
-            <b>{sheet}</b>&nbsp;&nbsp;{eyebrow}
+            <b>{eyebrow}</b>
           </span>
-          <span className="hidden sm:inline">BIMyug · Drawing set</span>
+          
         </div>
         <div className="mt-10 grid items-end gap-10 lg:grid-cols-[1.5fr_1fr]">
           <div>

@@ -1,4 +1,4 @@
-import { Barlow_Condensed, IBM_Plex_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Manrope } from "next/font/google";
 import { db } from "@/lib/db";
 import { Navbar } from "@/components/site/Navbar";
 import { Footer } from "@/components/site/Footer";
@@ -6,9 +6,9 @@ import { Motion } from "@/components/site/Motion";
 
 export const dynamic = "force-dynamic";
 
-// Site-only type: condensed titles in the manner of drawing title blocks, and a plain technical text face.
-const barlow = Barlow_Condensed({ variable: "--font-barlow", subsets: ["latin"], weight: ["500", "600", "700"] });
-const plex = IBM_Plex_Sans({ variable: "--font-plex", subsets: ["latin"], weight: ["400", "500", "600"] });
+// Site-only type: a characterful display face for titles and a clean text face.
+const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700", "800"] });
+const text = Manrope({ variable: "--font-text", subsets: ["latin"], weight: ["400", "500", "700"] });
 
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const courses = await db.course.findMany({
@@ -18,7 +18,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
   });
 
   return (
-    <Motion className={`${barlow.variable} ${plex.variable}`}>
+    <Motion className={`${display.variable} ${text.variable}`}>
       <Navbar />
       <main className="flex-1">{children}</main>
       <Footer courses={courses} />

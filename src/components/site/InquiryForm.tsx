@@ -10,34 +10,34 @@ type Props = {
   title?: string;
 };
 
-/** The inquiry form. It always sits on its own paper sheet, whatever section it is placed in. */
+/** The inquiry form, on a dark card ringed with moving brand light. */
 export function InquiryForm({ courses, defaultCourseId, title = "Request a call back" }: Props) {
   const [state, action, pending] = useActionState(submitInquiry, undefined);
 
   if (state?.ok) {
     return (
-      <div className="paper p-8 sm:p-10" role="status">
-        <span className="grid h-11 w-11 place-items-center bg-[#14120f] text-white">
-          <Check size={22} />
+      <div className="lit p-8 sm:p-10" role="status">
+        <span className="grid h-14 w-14 place-items-center rounded-full bg-[#4ade80] text-[#05060a] shadow-[0_0_40px_rgba(74,222,128,.6)]">
+          <Check size={26} strokeWidth={3} />
         </span>
-        <p className="display d3 mt-6">Inquiry received</p>
+        <p className="display mt-6 text-3xl">Inquiry received</p>
         <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">{state.message}</p>
       </div>
     );
   }
 
   const err = state?.errors ?? {};
-  const bad = "mt-1.5 text-xs font-medium text-[#b01a12]";
+  const bad = "mt-1.5 text-xs font-medium text-[#ff8f85]";
 
   return (
-    <form action={action} className="paper p-6 sm:p-8" noValidate>
-      <div className="sheet">
-        <span>
-          <b>Form</b>&nbsp;&nbsp;Inquiry
-        </span>
-        <span>* required</span>
+    <form action={action} className="lit p-6 sm:p-9" noValidate>
+      <div className="flex items-center justify-between gap-4">
+        <p className="tag flex items-center gap-2 !text-[#4ade80]">
+          <i className="live-dot h-2 w-2 rounded-full bg-[#4ade80] shadow-[0_0_10px_#4ade80]" /> Reply by phone
+        </p>
+        <p className="tag">* required</p>
       </div>
-      <p className="display d3 mt-6">{title}</p>
+      <p className="display mt-5 text-3xl sm:text-[2.1rem]">{title}</p>
       <p className="mt-2 text-sm text-[var(--muted)]">A counsellor calls you back with the syllabus, batch timings and fee.</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -91,7 +91,7 @@ export function InquiryForm({ courses, defaultCourseId, title = "Request a call 
         <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
       </div>
 
-      {state && !state.ok && <p className="mt-4 text-sm font-medium text-[#b01a12]">{state.message}</p>}
+      {state && !state.ok && <p className="mt-4 text-sm font-medium text-[#ff8f85]">{state.message}</p>}
 
       <button type="submit" disabled={pending} className="btn-solid mt-6 w-full">
         {pending ? "Sending…" : "Send inquiry"} <ArrowRight size={16} />

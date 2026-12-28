@@ -147,89 +147,60 @@ h4 {
 }
 
 /* ============================================================
-   Public site: the "drawing set" system (scoped to .site so the
+   Public site: the "night model" system (scoped to .site so the
    admin and student panels keep their own look).
 
-   Rules:
-   - Two grounds only: ink (model space) and paper (sheet space),
-     plus one full-bleed red block for the inquiry.
-   - One accent: BIMyug red. The four service colours appear only
-     as small swatches where they name a discipline.
-   - Square corners, hairline rules, no shadows, no gradients.
-   - Type: Barlow Condensed (titles), IBM Plex Sans (text),
-     JetBrains Mono (sheet labels and data).
+   - One deep ground with lifted surfaces; depth comes from light,
+     glass and motion, not from flat colour blocks.
+   - Brand light: red to amber. The four service colours light the
+     things that belong to a discipline.
+   - Type: Bricolage Grotesque (titles), Manrope (text),
+     JetBrains Mono (labels and data).
    ============================================================ */
 
 :root:has(.site) body {
-  background: #100f0e;
+  background: #05060a;
 }
 
 .site {
-  --ink: #100f0e;
-  --paper: #efebe3;
-  --paper-2: #e4dfd3;
-  --red: #d32118;
-  --hvac: #2f86c4;
-  --plumb: #2f9461;
-  --elec: #d0920f;
-  --fire: #d32118;
+  --ink: #05060a;
+  --red: #ff3b2f;
+  --hvac: #38d6ff;
+  --plumb: #4ade80;
+  --elec: #ffc247;
+  --fire: #ff5a4a;
+  --arch: #ff8a5c;
+  --struct: #c9d4ff;
+  --grad: linear-gradient(100deg, #ff3b2f 0%, #ff7a1a 55%, #ffc247 100%);
   position: relative;
   overflow-x: clip;
-  font-family: var(--font-plex), system-ui, sans-serif;
+  font-family: var(--font-text), system-ui, sans-serif;
 }
 
 .site,
-.ink {
-  --bg: var(--ink);
-  --fg: #f3efe7;
-  --muted: rgba(243, 239, 231, 0.66);
-  --faint: rgba(243, 239, 231, 0.48);
-  --rule: rgba(243, 239, 231, 0.16);
-  --rule-strong: rgba(243, 239, 231, 0.45);
-  --accent: #ff4b3a;
-  --fig-top: #24211e;
-  --fig-side: #191715;
-  --fig-right: #100f0e;
-  background: var(--bg);
-  color: var(--fg);
-}
-
+.ink,
 .paper,
-.paper-2 {
-  --bg: var(--paper);
-  --fg: #14120f;
-  --muted: #554f45;
-  --faint: #736c60;
-  --rule: rgba(20, 18, 15, 0.16);
-  --rule-strong: rgba(20, 18, 15, 0.6);
-  --accent: #c41d14;
-  --fig-top: #fbf9f4;
-  --fig-side: #e8e3d8;
-  --fig-right: #d9d3c5;
-  background: var(--bg);
-  color: var(--fg);
-}
-.paper-2 {
-  --bg: var(--paper-2);
-  --fig-top: #f4f0e8;
-  --fig-side: #ddd7ca;
-  --fig-right: #cec7b8;
-}
-
+.paper-2,
 .redblock {
-  --bg: var(--red);
-  --fg: #fff;
-  --muted: rgba(255, 255, 255, 0.86);
-  --faint: rgba(255, 255, 255, 0.72);
-  --rule: rgba(255, 255, 255, 0.3);
-  --rule-strong: rgba(255, 255, 255, 0.75);
-  --accent: #fff;
+  --bg: #05060a;
+  --fg: #f5f6fa;
+  --muted: rgba(226, 230, 245, 0.68);
+  --faint: rgba(226, 230, 245, 0.46);
+  --rule: rgba(255, 255, 255, 0.09);
+  --rule-strong: rgba(255, 255, 255, 0.2);
+  --accent: #ff6a3d;
+  --fig-top: #151925;
+  --fig-side: #0e111a;
+  --fig-right: #090b12;
   background: var(--bg);
   color: var(--fg);
+}
+.paper-2 {
+  --bg: #080a11;
 }
 
 .site ::selection {
-  background: var(--red);
+  background: #ff4b2f;
   color: #fff;
 }
 
@@ -241,29 +212,48 @@ h4 {
 .site h4,
 .site .font-display,
 .display {
-  font-family: var(--font-barlow), "Arial Narrow", sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  line-height: 0.94;
-}
-.d1 {
-  font-size: clamp(3.1rem, 8vw, 7.6rem);
-  line-height: 0.88;
-}
-.d2 {
-  font-size: clamp(2.5rem, 5.6vw, 5.2rem);
-  line-height: 0.9;
-}
-.d3 {
-  font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
+.d1 {
+  font-size: clamp(2.7rem, 6.6vw, 6.2rem);
+  line-height: 0.96;
+}
+.d2 {
+  font-size: clamp(2.2rem, 4.6vw, 4.3rem);
+  line-height: 1;
+}
+.d3 {
+  font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+/* The brand light, used on the words that carry a headline */
 .accent {
-  color: var(--accent);
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.08em;
+}
+/* SplitText wraps lines in blocks; keep the gradient on the wrapped pieces */
+.accent div {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 .muted {
   color: var(--muted);
+}
+/* Outlined words. The fill is the ground colour, painted over the stroke, so overlapping
+   letter shapes in the font do not show through. */
+.outline-text {
+  color: var(--bg);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+  paint-order: stroke fill;
 }
 
 .mono {
@@ -277,19 +267,36 @@ h4 {
   color: var(--faint);
 }
 
-/* Sheet strip: the labelled rule that opens every section */
+/* Section label: a lit pill on the left, a quiet note on the right */
 .sheet {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  border-top: 1px solid var(--rule-strong);
-  padding-top: 0.7rem;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.69rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
+}
+.sheet > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.5rem 0.95rem 0.5rem 0.8rem;
+  color: var(--muted);
+  backdrop-filter: blur(8px);
+}
+.sheet > span:first-child::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: #ff5a36;
+  box-shadow: 0 0 12px 2px rgba(255, 90, 54, 0.9);
 }
 .sheet b {
   font-weight: 500;
@@ -306,110 +313,145 @@ h4 {
   border-left: 1px solid var(--rule);
 }
 
-/* Drafting grid: fine squares with a heavier line every tenth */
+/* Model-space grid */
 .drafting {
   background-image:
-    linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px),
-    linear-gradient(var(--rule) 1px, transparent 1px),
-    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-  background-size:
-    120px 120px,
-    120px 120px,
-    12px 12px,
-    12px 12px;
-  opacity: 0.55;
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  opacity: 0.7;
 }
 
-/* Corner ticks on framed drawings */
-.frame {
-  position: relative;
-  border: 1px solid var(--rule-strong);
+/* Soft coloured light behind a section. Set --glow to the colour. */
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, var(--glow, #ff4b2f), transparent);
+  opacity: 0.22;
+  pointer-events: none;
+  filter: blur(10px);
 }
-.frame::before,
-.frame::after {
+
+/* Glass surface */
+.frame,
+.glass {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 1.5rem;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02) 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+}
+
+/* A border of moving brand light, for the one surface that asks for action */
+.lit {
+  position: relative;
+  border-radius: 1.75rem;
+  background: #0a0c14;
+  isolation: isolate;
+}
+.lit::before {
   content: "";
   position: absolute;
-  width: 11px;
-  height: 11px;
-  pointer-events: none;
+  inset: -1.5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from var(--spin, 0deg), #ff3b2f, #ffc247, #38d6ff, #4ade80, #ff3b2f);
+  animation: lit-spin 7s linear infinite;
 }
-.frame::before {
-  left: -6px;
-  top: -6px;
-  border-left: 1px solid var(--accent);
-  border-top: 1px solid var(--accent);
+.lit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(170deg, #10131d, #080a11);
 }
-.frame::after {
-  right: -6px;
-  bottom: -6px;
-  border-right: 1px solid var(--accent);
-  border-bottom: 1px solid var(--accent);
+@property --spin {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes lit-spin {
+  to {
+    --spin: 360deg;
+  }
 }
 
-/* Keynote bubble, as used to tag items on a drawing */
 .keynote {
   display: inline-grid;
   place-items: center;
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 1.8rem;
+  height: 1.8rem;
   flex-shrink: 0;
   border: 1px solid var(--rule-strong);
   border-radius: 9999px;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.68rem;
   color: var(--fg);
-  background: var(--bg);
+  background: #0b0d15;
   transition:
     background 0.25s,
     color 0.25s,
-    border-color 0.25s;
+    border-color 0.25s,
+    box-shadow 0.25s;
 }
 .keynote.on {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: #ff4b2f;
+  border-color: #ff4b2f;
   color: #fff;
+  box-shadow: 0 0 22px rgba(255, 75, 47, 0.8);
 }
 
 /* ---------- Buttons ---------- */
 
 .site .btn-solid,
 .site .btn-outline {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  border-radius: 2px;
-  padding: 0.95rem 1.35rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.76rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  padding: 0.95rem 1.5rem;
+  font-family: var(--font-text), system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
   cursor: pointer;
   transition:
-    background 0.25s,
-    color 0.25s,
-    border-color 0.25s;
+    transform 0.25s,
+    box-shadow 0.3s,
+    background 0.3s,
+    border-color 0.3s;
 }
 .site .btn-solid {
-  background: var(--red);
-  border: 1px solid var(--red);
+  background: var(--grad);
+  background-size: 160% 100%;
+  border: 0;
   color: #fff;
+  box-shadow:
+    0 10px 36px -8px rgba(255, 75, 47, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .site .btn-solid:hover:not(:disabled) {
-  background: var(--fg);
-  border-color: var(--fg);
-  color: var(--bg);
+  background-position: 100% 0;
+  box-shadow:
+    0 16px 50px -8px rgba(255, 110, 40, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
 }
 .site .btn-outline {
   border: 1px solid var(--rule-strong);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--fg);
+  backdrop-filter: blur(10px);
 }
 .site .btn-outline:hover:not(:disabled) {
-  background: var(--fg);
-  border-color: var(--fg);
-  color: var(--bg);
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.11);
+  transform: translateY(-2px);
 }
 .site .btn-solid:disabled {
   opacity: 0.6;
@@ -423,67 +465,58 @@ h4 {
 .site .btn-outline:hover svg {
   transform: translateX(4px);
 }
-.redblock .btn-solid {
-  background: #14120f;
-  border-color: #14120f;
-}
-.redblock .btn-solid:hover:not(:disabled) {
-  background: #fff;
-  border-color: #fff;
-  color: #14120f;
-}
-
-/* A form sheet inside the red block keeps the standard red button */
-.paper .btn-solid {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
-}
-.paper .btn-solid:hover:not(:disabled) {
-  background: #14120f;
-  border-color: #14120f;
-  color: #fff;
-}
 .link-line {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   border-bottom: 1px solid var(--rule-strong);
-  padding-bottom: 0.25rem;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.76rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  padding-bottom: 0.3rem;
+  font-weight: 700;
+  font-size: 0.95rem;
   transition:
     color 0.2s,
     border-color 0.2s;
 }
 .link-line:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: #ff8a5c;
+  border-color: #ff8a5c;
 }
 
 .site a:focus-visible,
 .site button:focus-visible,
 .site summary:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid #ff8a5c;
   outline-offset: 3px;
 }
 
-/* ---------- Forms (always drawn on a paper sheet) ---------- */
+/* ---------- Forms ---------- */
 
 .site .field {
-  background: #fbf9f4;
-  border: 1px solid rgba(20, 18, 15, 0.3);
-  border-radius: 2px;
-  padding: 0.8rem 0.9rem;
-  color: #14120f;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 0.9rem;
+  padding: 0.85rem 1rem;
+  color: #fff;
   font-size: 0.95rem;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.site .field::placeholder {
+  color: rgba(226, 230, 245, 0.35);
+}
+.site .field:hover {
+  border-color: rgba(255, 255, 255, 0.26);
 }
 .site .field:focus {
-  border-color: #14120f;
-  box-shadow: inset 0 -2px 0 var(--red);
-  background: #fff;
+  border-color: #ff7a3d;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 4px rgba(255, 106, 61, 0.18);
+}
+.site select.field option {
+  background: #0d1018;
+  color: #fff;
 }
 .site .label {
   font-family: var(--font-mono), ui-monospace, monospace;
@@ -491,15 +524,16 @@ h4 {
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #554f45;
-  margin-bottom: 0.4rem;
+  color: var(--faint);
+  margin-bottom: 0.45rem;
 }
 
 /* ---------- Line figures ---------- */
 
 .glyph {
-  color: var(--fg);
+  color: var(--c, #ff8a5c);
   overflow: visible;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c, #ff8a5c) 55%, transparent));
 }
 .glyph .draw {
   stroke-dasharray: 1;
@@ -521,8 +555,99 @@ h4 {
   }
 }
 
-/* ---------- Course schedule ---------- */
+/* ---------- Course cards: tilt in 3D and carry their discipline's light ---------- */
 
+.tilt {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 0%;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.tilt.is-live {
+  transition: transform 0.08s linear;
+}
+.ccard {
+  position: relative;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: 1.75rem;
+  border: 1px solid var(--rule);
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 9%, #0c0e16), #080a11 62%);
+  overflow: hidden;
+  transition:
+    border-color 0.35s,
+    box-shadow 0.45s;
+}
+/* Light that follows the pointer across the card */
+.ccard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--c) 30%, transparent), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.ccard:hover,
+.ccard:focus-visible {
+  border-color: color-mix(in srgb, var(--c) 65%, transparent);
+  box-shadow:
+    0 30px 80px -30px color-mix(in srgb, var(--c) 60%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.ccard:hover::before,
+.ccard:focus-visible::before {
+  opacity: 1;
+}
+.ccard .lift {
+  transform: translateZ(38px);
+}
+.ccard .lift-2 {
+  transform: translateZ(70px);
+}
+.ccard .go {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: 1px solid var(--rule-strong);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.3s;
+}
+.ccard:hover .go {
+  background: var(--c);
+  border-color: var(--c);
+  color: #05060a;
+  transform: rotate(45deg);
+}
+.ccard:hover .glyph .draw {
+  animation: glyph-draw 1.2s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  border: 1px solid var(--rule);
+  background: rgba(255, 255, 255, 0.045);
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* Rows of the old schedule list are still used on small lists */
 .sched-row {
   position: relative;
   display: grid;
@@ -530,44 +655,6 @@ h4 {
   gap: 1rem;
   border-bottom: 1px solid var(--rule);
   padding: 1.35rem 0;
-  transition:
-    padding 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-    color 0.2s;
-}
-.sched-row::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: -1px;
-  bottom: -1px;
-  width: 4px;
-  background: var(--accent);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-/* The active row is a pointer and keyboard state; touch screens just follow the link */
-@media (hover: hover) {
-  .sched-row.on::before,
-  .sched-row:focus-visible::before {
-    transform: scaleY(1);
-  }
-  .sched-row.on,
-  .sched-row:focus-visible {
-    padding-left: 1.25rem;
-  }
-  .sched-row .go {
-    opacity: 0.35;
-    transition:
-      opacity 0.2s,
-      transform 0.3s,
-      color 0.2s;
-  }
-  .sched-row.on .go {
-    opacity: 1;
-    color: var(--accent);
-    transform: translate(3px, -3px);
-  }
 }
 
 /* ---------- Marquee ---------- */
@@ -576,6 +663,9 @@ h4 {
   display: flex;
   width: max-content;
   animation: marquee 44s linear infinite;
+}
+.marquee.rev {
+  animation-direction: reverse;
 }
 .marquee:hover {
   animation-play-state: paused;
@@ -586,6 +676,69 @@ h4 {
   }
 }
 
+/* ---------- Inquiry: a floor grid running to a lit horizon ---------- */
+
+.horizon {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.horizon .floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 62%;
+  background-image:
+    linear-gradient(rgba(255, 110, 60, 0.42) 1.5px, transparent 1.5px),
+    linear-gradient(90deg, rgba(255, 110, 60, 0.42) 1.5px, transparent 1.5px);
+  background-size: 72px 72px;
+  transform: perspective(520px) rotateX(63deg);
+  transform-origin: 50% 0;
+  animation: floor-run 2.6s linear infinite;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 70%, transparent);
+}
+.horizon .sun {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: min(1100px, 120vw);
+  height: 520px;
+  transform: translate(-50%, 50%);
+  background: radial-gradient(closest-side, rgba(255, 90, 40, 0.5), rgba(255, 60, 40, 0.14) 55%, transparent);
+}
+.horizon .line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 52%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffb07a 30%, #fff 50%, #ffb07a 70%, transparent);
+  box-shadow: 0 0 30px 4px rgba(255, 120, 60, 0.8);
+}
+@keyframes floor-run {
+  to {
+    background-position:
+      0 72px,
+      0 0;
+  }
+}
+
+/* ---------- Footer wordmark: lights up under the pointer ---------- */
+
+.wordmark {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.16);
+  background: radial-gradient(520px circle at var(--wx, 50%) var(--wy, 40%), #ffc247, #ff5a36 38%, rgba(255, 60, 47, 0.25) 70%, transparent 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+
 /* ---------- Intro (pure CSS so it always clears, even if scripts fail) ---------- */
 
 .intro {
@@ -594,15 +747,15 @@ h4 {
   z-index: 100;
   display: grid;
   place-items: center;
-  background: #100f0e;
-  color: #f3efe7;
+  background: #05060a;
+  color: #f5f6fa;
   animation: intro-out 0.8s cubic-bezier(0.8, 0, 0.2, 1) 1.4s forwards;
 }
 .intro-word {
   display: flex;
-  font-family: var(--font-barlow), "Arial Narrow", sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.05em;
   font-size: clamp(3.4rem, 13vw, 10rem);
   line-height: 1;
   overflow: hidden;
@@ -618,7 +771,7 @@ h4 {
   bottom: 0;
   height: 3px;
   width: 100%;
-  background: var(--red, #d32118);
+  background: linear-gradient(90deg, #ff3b2f, #ff7a1a, #ffc247);
   transform-origin: left;
   transform: scaleX(0);
   animation: intro-bar 1.3s cubic-bezier(0.6, 0, 0.2, 1) 0.1s forwards;
@@ -640,53 +793,62 @@ h4 {
   }
 }
 
-/* ---------- Pointer: a CAD crosshair with a pickbox that trails it ---------- */
+/* ---------- Pointer: a ring that trails the cursor, and a light that follows it ---------- */
 
-@media (hover: hover) and (pointer: fine) {
-  .site {
-    cursor: crosshair;
-  }
-  .site a,
-  .site button,
-  .site summary,
-  .site select {
-    cursor: pointer;
-  }
-}
 .pickbox {
   position: fixed;
   left: 0;
   top: 0;
   z-index: 90;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border: 1px solid #fff;
-  mix-blend-mode: difference;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  border: 1.5px solid rgba(255, 150, 110, 0.9);
+  border-radius: 9999px;
   pointer-events: none;
   opacity: 0;
   display: grid;
   place-items: center;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0;
-  letter-spacing: 0.12em;
-  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #05060a;
   transition:
-    width 0.25s,
-    height 0.25s,
-    margin 0.25s,
-    font-size 0.25s;
+    width 0.3s,
+    height 0.3s,
+    margin 0.3s,
+    font-size 0.3s,
+    background 0.3s,
+    border-color 0.3s;
 }
 .pickbox.is-link {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  background: rgba(255, 120, 70, 0.16);
 }
 .pickbox.is-view {
-  width: 78px;
-  height: 78px;
-  margin: -39px 0 0 -39px;
-  font-size: 0.66rem;
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  font-size: 0.68rem;
+  background: #ffb347;
+  border-color: #ffb347;
+}
+.cursor-light {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 620px;
+  height: 620px;
+  margin: -310px 0 0 -310px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(255, 90, 50, 0.1), transparent);
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
 }
 
 /* ---------- Hero entrance, timed to follow the intro ---------- */
@@ -720,13 +882,24 @@ h4 {
 .live-dot {
   animation: live-blink 1.2s steps(1) infinite;
 }
+@keyframes float-y {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float {
+  animation: float-y 6s ease-in-out infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .intro {
     display: none;
   }
   .marquee,
-  .live-dot {
+  .live-dot,
+  .float,
+  .lit::before,
+  .horizon .floor {
     animation: none;
   }
   .hero-line,
@@ -737,6 +910,9 @@ h4 {
   }
   .js-reveal [data-draw] .draw {
     stroke-dashoffset: 0;
+  }
+  .tilt {
+    transform: none;
   }
 }
 

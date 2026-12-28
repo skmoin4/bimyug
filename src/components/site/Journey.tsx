@@ -63,9 +63,9 @@ export function Journey() {
         <div className="relative mx-auto w-full max-w-7xl px-5">
           <div className="sheet">
             <span>
-              <b>P-301</b>&nbsp;&nbsp;Process
+              <b>How it works</b>
             </span>
-            <span className="hidden sm:inline">Grid lines 1 to 6</span>
+            <span className="hidden sm:inline">Scroll to walk the route</span>
           </div>
           <div className="mt-8 flex flex-wrap items-end justify-between gap-6">
             <h2 data-split className="d2 max-w-3xl">
@@ -80,13 +80,13 @@ export function Journey() {
         <div className="relative mt-12 lg:mt-16">
           {/* The dimension line the grid bubbles hang from (desktop) */}
           <span className="absolute left-0 right-0 top-[1.7rem] hidden h-px bg-[var(--rule)] lg:block" />
-          <span ref={line} className="absolute left-0 right-0 top-[1.7rem] hidden h-px origin-left bg-[var(--accent)] lg:block" style={{ transform: "scaleX(0)" }} />
+          <span ref={line} className="absolute left-0 right-0 top-[1.7rem] hidden h-px origin-left bg-[image:var(--grad)] lg:block" style={{ transform: "scaleX(0)" }} />
 
           <div ref={track} className="flex flex-col px-5 will-change-transform lg:flex-row lg:gap-10 lg:pl-[max(1.25rem,calc((100vw-80rem)/2+1.25rem))]">
             {steps.map(({ title, who, body }, i) => (
               <article key={title} data-step data-on="0" className="group/step relative shrink-0 pb-10 lg:w-[21rem] lg:pb-0">
                 <span className="absolute bottom-0 left-[1.7rem] top-[3.4rem] border-l border-dashed border-[var(--rule-strong)]" />
-                <span className="display relative z-10 grid h-[3.4rem] w-[3.4rem] place-items-center rounded-full border border-[var(--rule-strong)] bg-[var(--bg)] text-2xl transition-colors duration-500 lg:group-data-[on=1]/step:border-[var(--accent)] lg:group-data-[on=1]/step:bg-[var(--accent)] lg:group-data-[on=1]/step:text-white">
+                <span className="display relative z-10 grid h-[3.4rem] w-[3.4rem] place-items-center rounded-full border border-[var(--rule-strong)] bg-[var(--bg)] text-2xl transition-colors duration-500 lg:group-data-[on=1]/step:border-[#ff6a3d] lg:group-data-[on=1]/step:bg-[#ff5a36] lg:group-data-[on=1]/step:text-white lg:group-data-[on=1]/step:shadow-[0_0_34px_rgba(255,106,61,.75)]">
                   {i + 1}
                 </span>
                 <div className="pl-[3.4rem] pt-5 transition-opacity duration-500 lg:min-h-[15rem] lg:pt-8 lg:group-data-[on=0]/step:opacity-40">

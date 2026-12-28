@@ -129,9 +129,9 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
         <StoryScene />
 
         {/* Readability scrims: left on desktop, bottom on phones */}
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#100f0e] via-[#100f0e]/70 to-transparent lg:block lg:w-[58%]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#100f0e] via-[#100f0e]/95 via-55% to-transparent lg:hidden" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#100f0e] to-transparent" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#05060a] via-[#05060a]/70 to-transparent lg:block lg:w-[58%]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#05060a] via-[#05060a]/95 via-55% to-transparent lg:hidden" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#05060a] to-transparent" />
 
         <div className="relative mx-auto flex h-full max-w-7xl items-end px-5 pb-24 lg:items-center lg:pb-0">
           <div className="grid w-full lg:max-w-[52%]">
@@ -140,7 +140,7 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
               <p className="hero-rise tag hidden sm:block" style={{ animationDelay: "1.5s" }}>
                 {site.legacy}
               </p>
-              <h1 className="mt-5 text-[clamp(3rem,6.6vw,6.4rem)] leading-[0.88]">
+              <h1 className="mt-5 text-[clamp(2.7rem,5.9vw,5.7rem)] leading-[0.95]">
                 <span className="block overflow-hidden">
                   <span className="hero-line block" style={{ animationDelay: "1.5s" }}>
                     Where engineers
@@ -178,16 +178,16 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
             {story.map((c, i) => (
               <div key={c.index} className={panel(i + 1)}>
                 <p className="tag flex items-center gap-3">
-                  <span className="text-[var(--accent)]">{c.index}</span>
+                  <span className="text-[#ff8a5c]">{c.index}</span>
                   <i className="h-px w-8 bg-[var(--rule-strong)]" />
                   {c.eyebrow}
                 </p>
-                <h2 className="mt-5 text-[clamp(2.4rem,4.7vw,4.4rem)] leading-[0.9]">{c.title}</h2>
+                <h2 className="mt-5 text-[clamp(2.2rem,4.3vw,4rem)] leading-[0.98]">{c.title}</h2>
                 <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--muted)]">{c.body}</p>
-                <ul className="mono mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.1em] text-[var(--fg)]">
+                <ul className="mt-6 flex flex-wrap gap-2">
                   {c.chips.map((chip) => (
-                    <li key={chip.label} className="flex items-center gap-2">
-                      <i className="h-2 w-2" style={{ background: chip.color ?? "var(--rule-strong)" }} />
+                    <li key={chip.label} className="chip">
+                      <i className="h-1.5 w-1.5 rounded-full" style={{ background: chip.color ?? "#ff6a3d", boxShadow: `0 0 10px ${chip.color ?? "#ff6a3d"}` }} />
                       {chip.label}
                     </li>
                   ))}
@@ -208,7 +208,7 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
               <span className={`mono text-[10px] uppercase tracking-[0.2em] transition-all ${active === i ? "text-white" : "text-white/0 group-hover:text-white/60"}`}>
                 {c.label}
               </span>
-              <span className={`h-px transition-all duration-500 ${active === i ? "w-10 bg-[var(--accent)]" : "w-4 bg-white/30 group-hover:w-6"}`} />
+              <span className={`h-px transition-all duration-500 ${active === i ? "w-10 bg-[#ff6a3d]" : "w-4 bg-white/30 group-hover:w-6"}`} />
             </button>
           ))}
         </nav>
@@ -219,7 +219,7 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
             VIEW 0{active + 1} / 05 <span className="hidden sm:inline">· {chapters[active].label.toUpperCase()}</span>
           </span>
           <span className="relative h-px flex-1 bg-white/15">
-            <span ref={bar} className="absolute inset-0 origin-left bg-[var(--accent)]" style={{ transform: "scaleX(0)" }} />
+            <span ref={bar} className="absolute inset-0 origin-left bg-[image:var(--grad)]" style={{ transform: "scaleX(0)" }} />
           </span>
           <span className={`mono flex items-center gap-2 text-[10px] tracking-[0.2em] text-white/50 transition-opacity ${active === 0 ? "opacity-100" : "opacity-0"}`}>
             SCROLL <ArrowDown size={12} className="animate-bounce" />

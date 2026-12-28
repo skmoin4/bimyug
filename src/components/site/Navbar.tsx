@@ -37,46 +37,47 @@ export function Navbar() {
 
   return (
     <header
-      className={`ink fixed inset-x-0 top-0 z-50 border-b transition-[transform,background-color,border-color] duration-500 ${
-        hidden && !open ? "-translate-y-full" : ""
-      } ${solid ? "border-[var(--rule)] !bg-[#100f0e]" : "border-transparent !bg-transparent"}`}
+      className={`fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-transform duration-500 ${hidden && !open ? "-translate-y-[130%]" : ""}`}
     >
-      <div className="mx-auto flex h-[4.25rem] max-w-7xl items-center justify-between gap-6 px-5">
+      <div
+        className={`mx-auto max-w-7xl border transition-[background-color,border-color,box-shadow,backdrop-filter] duration-500 ${open ? "rounded-[1.75rem]" : "rounded-full"} ${
+          solid ? "border-white/12 bg-[#0b0d15]/75 shadow-[0_20px_60px_-20px_rgba(0,0,0,.8)] backdrop-blur-xl" : "border-transparent bg-transparent"
+        }`}
+      >
+      <div className="flex h-[4.25rem] items-center justify-between gap-6 pl-5 pr-3">
         <Link href="/" className="shrink-0" aria-label="BIMyug home">
           <Image src="/bimyug-logo-dark.png" alt="BIMyug" width={1200} height={440} priority className="h-10 w-auto" />
         </Link>
 
-        <nav className="hidden h-full items-stretch md:flex">
-          {nav.map((item, i) => {
+        <nav className="hidden items-center gap-1 md:flex">
+          {nav.map((item) => {
             const active = item.href !== "/#journey" && pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`mono relative flex items-center gap-2 px-4 text-[11px] uppercase tracking-[0.14em] transition-colors ${
-                  active ? "text-[var(--fg)]" : "text-[var(--muted)] hover:text-[var(--fg)]"
+                className={`rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+                  active ? "bg-white/12 text-white" : "text-white/65 hover:bg-white/8 hover:text-white"
                 }`}
               >
-                <span className="text-[var(--faint)]">0{i + 1}</span>
                 {item.label}
-                {active && <span className="absolute inset-x-4 bottom-0 h-0.5 bg-[var(--accent)]" />}
               </Link>
             );
           })}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
-          <Link href="/login" className="mono text-[11px] uppercase tracking-[0.14em] text-[var(--muted)] hover:text-[var(--fg)]">
+        <div className="hidden items-center gap-4 md:flex">
+          <Link href="/login" className="text-sm font-bold text-white/65 hover:text-white">
             Login
           </Link>
-          <Link href="/contact" className="btn-solid !px-4 !py-2.5">
+          <Link href="/contact" className="btn-solid !px-5 !py-2.5 !text-sm">
             Enquire <ArrowUpRight size={15} />
           </Link>
         </div>
 
         <button
           type="button"
-          className="-mr-2 p-2 md:hidden"
+          className="mr-1 p-2 md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -110,6 +111,7 @@ export function Navbar() {
           </div>
         </div>
       )}
+    </div>
     </header>
   );
 }

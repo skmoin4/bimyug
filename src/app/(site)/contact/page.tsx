@@ -33,15 +33,15 @@ export default async function ContactPage() {
       />
       <section className="paper border-t border-[var(--rule)]">
         <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 px-5 py-16 lg:grid-cols-[1fr_1.15fr] lg:py-24">
-          <dl>
+          <dl className="grid content-start gap-4">
             {details.map(({ label, value }) => (
-              <div key={label} data-reveal className="border-t border-[var(--rule-strong)] py-7">
+              <div key={label} data-reveal className="glass p-6 sm:p-7">
                 <dt className="tag">{label}</dt>
-                <dd className={`display mt-3 text-3xl sm:text-4xl ${label === "Email" ? "lowercase" : ""}`}>{value}</dd>
+                <dd className={`display mt-3 break-words text-2xl sm:text-3xl ${label === "Email" ? "lowercase" : ""}`}>{value}</dd>
               </div>
             ))}
           </dl>
-          <div data-reveal className="border border-[var(--rule-strong)]">
+          <div data-reveal>
             <InquiryForm courses={courses} title="Inquiry form" />
           </div>
         </div>

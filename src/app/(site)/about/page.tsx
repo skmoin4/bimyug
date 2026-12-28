@@ -34,15 +34,24 @@ export default function AboutPage() {
           </>
         }
         body={`${site.name} was previously known as Design & Draft Engineers. We train students and working professionals in BIM and MEP design.`}
-        aside={<Glyph kind="architecture" className="mx-auto h-80 w-auto" />}
+        aside={
+          <div className="float">
+            <Glyph kind="architecture" className="mx-auto h-80 w-auto" />
+          </div>
+        }
       />
 
       <section className="paper border-t border-[var(--rule)] py-16 lg:py-24">
         <div className="mx-auto max-w-7xl px-5">
-          <div className="grid border-l border-t border-[var(--rule-strong)] md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3">
             {values.map(({ title, body }, i) => (
-              <div key={title} data-reveal className="border-b border-r border-[var(--rule-strong)] p-7 sm:p-9">
-                <span className="display text-6xl text-[var(--accent)]">{String(i + 1).padStart(2, "0")}</span>
+              <div
+                key={title}
+                data-reveal
+                style={{ "--c": ["#ff8a5c", "#38d6ff", "#ffc247"][i % 3] } as React.CSSProperties}
+                className="ccard p-7 sm:p-9"
+              >
+                <span className="display text-7xl" style={{ color: "var(--c)", textShadow: "0 0 36px color-mix(in srgb, var(--c) 60%, transparent)" }}>{String(i + 1).padStart(2, "0")}</span>
                 <h2 className="d3 mt-8">{title}</h2>
                 <p className="mt-3 text-base leading-relaxed text-[var(--muted)]">{body}</p>
               </div>
@@ -51,11 +60,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="redblock py-16 lg:py-20">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-8 px-5">
+      <section className="ink relative overflow-hidden border-t border-[var(--rule)] py-24 lg:py-32">
+        <div className="horizon" aria-hidden="true">
+          <span className="sun" />
+          <span className="floor" />
+          <span className="line" />
+        </div>
+        <div className="relative mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-8 px-5">
           <div>
             <p className="tag">Next step</p>
-            <h2 className="d2 mt-3">Talk to a counsellor.</h2>
+            <h2 className="d2 mt-3">
+              Talk to a <span className="accent">counsellor.</span>
+            </h2>
             <p className="mt-4 max-w-md text-lg text-[var(--muted)]">Get the syllabus, batch timings and fee for your course.</p>
           </div>
           <Link href="/contact" className="btn-solid">

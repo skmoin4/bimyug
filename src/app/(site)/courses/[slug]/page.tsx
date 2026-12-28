@@ -5,6 +5,7 @@ import { formatDate, formatINR } from "@/lib/site";
 import { PageHeader } from "@/components/site/PageHeader";
 import { InquiryForm } from "@/components/site/InquiryForm";
 import { Glyph, disciplineStyle } from "@/components/site/Glyph";
+import { disciplineColor } from "@/components/site/CourseDeck";
 
 type Module = { title: string; points: string[] };
 
@@ -47,11 +48,15 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
         eyebrow={course.discipline}
         title={course.title}
         body={course.tagline}
-        aside={<Glyph kind={kind} className="mx-auto h-80 w-auto" />}
+        aside={
+          <div className="float" style={{ "--c": disciplineColor[kind] } as React.CSSProperties}>
+            <Glyph kind={kind} className="mx-auto h-80 w-auto" />
+          </div>
+        }
       >
-        <dl className="mt-12 grid max-w-3xl grid-cols-2 border-l border-t border-[var(--rule-strong)] sm:grid-cols-4">
+        <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
           {facts.map(({ label, value }) => (
-            <div key={label} className="border-b border-r border-[var(--rule-strong)] p-4">
+            <div key={label} className="glass !rounded-2xl p-4">
               <dt className="tag">{label}</dt>
               <dd className="mt-2 text-sm font-semibold leading-snug">{value}</dd>
             </div>
@@ -133,7 +138,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                         {batch.timing && <span className="text-[var(--muted)]">{batch.timing}</span>}
                       </span>
                       <span className="mono flex items-center gap-2 text-[10px] uppercase tracking-[0.14em]">
-                        <i className={`h-2 w-2 ${batch.status === "ONGOING" ? "bg-[var(--accent)]" : "border border-[var(--rule-strong)]"}`} />
+                        <i className={`h-2 w-2 rounded-full ${batch.status === "ONGOING" ? "bg-[var(--accent)]" : "border border-[var(--rule-strong)]"}`} />
                         {batch.status === "ONGOING" ? "Ongoing" : "Upcoming"}
                       </span>
                     </li>
@@ -141,7 +146,7 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
                 </ul>
               </div>
             )}
-            <div className="border border-[var(--rule-strong)]">
+            <div>
               <InquiryForm courses={courses} defaultCourseId={course.id} title="Enquire about this course" />
             </div>
           </aside>

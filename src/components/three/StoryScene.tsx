@@ -414,12 +414,13 @@ export default function StoryScene() {
         gl={{ antialias: true, powerPreference: "high-performance" }}
         fallback={null}
       >
-        <color attach="background" args={["#100f0e"]} />
-        <fog attach="fog" args={["#100f0e", 22, 60]} />
+        <color attach="background" args={["#05060a"]} />
+        <fog attach="fog" args={["#05060a", 22, 60]} />
         <ambientLight intensity={0.9} />
         <directionalLight position={[7, 12, 5]} intensity={2.2} color="#ffe1d6" />
         <pointLight position={[-7, 4, -5]} intensity={90} color="#ff3d2e" />
         <pointLight position={[6, -2, 7]} intensity={40} color="#ff8a3d" />
+        <pointLight position={[9, 6, -8]} intensity={70} color="#2f7dff" />
         <Building floors={mobile ? 6 : 7} mobile={mobile} />
         <Particles count={mobile ? 220 : 520} />
         <EffectComposer multisampling={mobile ? 0 : 4}>
