@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { db } from "@/lib/db";
-import { CourseCard } from "@/components/site/CourseCard";
+import { CourseSchedule } from "@/components/site/CourseSchedule";
 import { PageHeader } from "@/components/site/PageHeader";
 import { Glyph } from "@/components/site/Glyph";
 
@@ -12,25 +12,24 @@ export default async function CoursesPage() {
   return (
     <>
       <PageHeader
+        sheet="A-100"
         eyebrow="Courses"
         title={
           <>
-            BIM and MEP design <span className="ember-text">programs.</span>
+            BIM and MEP design <span className="accent">programs.</span>
           </>
         }
-        body="Choose a program by discipline. Every course is taught on a building project, with tests, assignments and a certificate on completion."
-        aside={<Glyph kind="mep" accent="#ff6a3d" className="glyph-float mx-auto h-72 w-auto" />}
+        body="Choose by discipline. Every course is taught on a building project, with a test after each module and a certificate at the end."
+        aside={<Glyph kind="mep" className="mx-auto h-72 w-auto" />}
       />
-      <section className="relative mx-auto max-w-7xl px-5 py-20">
-        {courses.length === 0 ? (
-          <p className="text-white/60">Courses will be announced soon.</p>
-        ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.map((course, i) => (
-              <CourseCard key={course.id} course={course} index={i} />
-            ))}
-          </div>
-        )}
+      <section className="paper relative border-t border-[var(--rule)] py-16 lg:py-24">
+        <div className="mx-auto max-w-7xl px-5">
+          {courses.length === 0 ? (
+            <p className="text-[var(--muted)]">Courses will be announced soon.</p>
+          ) : (
+            <CourseSchedule courses={courses} />
+          )}
+        </div>
       </section>
     </>
   );

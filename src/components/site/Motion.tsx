@@ -6,20 +6,20 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { Cursor } from "./Interactive";
+import { Pickbox } from "./Interactive";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 /**
- * Wrapper for the public site: dark theme scope, smooth scrolling, custom cursor and
+ * Wrapper for the public site: theme scope, smooth scrolling, the pickbox pointer and
  * the scroll-driven animations declared with data attributes:
  *   data-reveal        fade/slide in
  *   data-split         headline revealed line by line from a mask
+ *   data-draw          line figure that draws itself when it enters the screen
  *   data-progress      vertical line that fills with scroll
- *   data-parallax="n"  drifts by n percent while crossing the viewport
  *   data-count="n"     counts up to n
  */
-export function Motion({ children }: { children: React.ReactNode }) {
+export function Motion({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
@@ -49,7 +49,7 @@ export function Motion({ children }: { children: React.ReactNode }) {
         start: "top 90%",
         once: true,
         onEnter: (els) =>
-          gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.09, overwrite: true }),
+          gsap.to(els, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", stagger: 0.07, overwrite: true }),
       });
 
       gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
@@ -60,11 +60,23 @@ export function Motion({ children }: { children: React.ReactNode }) {
           onSplit: (self) =>
             gsap.from(self.lines, {
               yPercent: 110,
-              duration: 1,
+              duration: 0.9,
               ease: "power4.out",
-              stagger: 0.09,
+              stagger: 0.08,
               scrollTrigger: { trigger: el, start: "top 88%", once: true },
             }),
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-draw]").forEach((el) => {
+        const lines = el.querySelectorAll(".draw");
+        if (!lines.length) return;
+        gsap.to(lines, {
+          strokeDashoffset: 0,
+          duration: 1.3,
+          ease: "power2.inOut",
+          stagger: { each: 0.035, from: "start" },
+          scrollTrigger: { trigger: el, start: "top 85%", once: true },
         });
       });
 
@@ -76,21 +88,12 @@ export function Motion({ children }: { children: React.ReactNode }) {
         );
       });
 
-      gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
-        const amount = Number(el.dataset.parallax) || 10;
-        gsap.fromTo(
-          el,
-          { yPercent: amount },
-          { yPercent: -amount, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
-        );
-      });
-
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
         const end = Number(el.dataset.count) || 0;
         const value = { n: 0 };
         gsap.to(value, {
           n: end,
-          duration: 1.6,
+          duration: 1.4,
           ease: "power2.out",
           scrollTrigger: { trigger: el, start: "top 90%", once: true },
           onUpdate: () => {
@@ -104,8 +107,8 @@ export function Motion({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   return (
-    <div ref={root} className="site flex min-h-screen flex-1 flex-col">
-      <Cursor />
+    <div ref={root} className={`site flex min-h-screen flex-1 flex-col ${className}`}>
+      <Pickbox />
       {children}
     </div>
   );

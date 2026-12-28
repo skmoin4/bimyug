@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { CheckCircle2, Clock, GraduationCap, IndianRupee, MonitorPlay } from "lucide-react";
 import { db } from "@/lib/db";
 import { formatDate, formatINR } from "@/lib/site";
 import { PageHeader } from "@/components/site/PageHeader";
@@ -32,113 +31,122 @@ export default async function CoursePage({ params }: PageProps<"/courses/[slug]"
   });
   const modules = (course.modules as Module[]) ?? [];
   const tools = (course.tools as string[]) ?? [];
-  const { kind, accent } = disciplineStyle(course.discipline);
+  const { kind, code } = disciplineStyle(course.discipline);
 
   const facts = [
-    { icon: Clock, label: "Duration", value: course.duration },
-    { icon: MonitorPlay, label: "Mode", value: course.mode },
-    { icon: GraduationCap, label: "Eligibility", value: course.eligibility ?? "Open to all" },
-    { icon: IndianRupee, label: "Fee", value: course.fee ? formatINR(course.fee) : "On request" },
+    { label: "Duration", value: course.duration },
+    { label: "Mode", value: course.mode },
+    { label: "Eligibility", value: course.eligibility ?? "Open to all" },
+    { label: "Fee", value: course.fee ? formatINR(course.fee) : "On request" },
   ];
 
   return (
-    <div style={{ "--accent": accent } as React.CSSProperties}>
+    <>
       <PageHeader
+        sheet={`${code}-200`}
         eyebrow={course.discipline}
         title={course.title}
         body={course.tagline}
-        accent={accent}
-        aside={<Glyph kind={kind} accent={accent} className="glyph-float mx-auto h-80 w-auto" />}
+        aside={<Glyph kind={kind} className="mx-auto h-80 w-auto" />}
       >
-        <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4">
-          {facts.map(({ icon: Icon, label, value }) => (
-            <div key={label} className="glass rounded-2xl p-4">
-              <Icon size={18} style={{ color: accent }} />
-              <dt className="mono mt-3 text-[10px] uppercase tracking-[0.16em] text-white/45">{label}</dt>
-              <dd className="mt-1 text-sm font-semibold">{value}</dd>
+        <dl className="mt-12 grid max-w-3xl grid-cols-2 border-l border-t border-[var(--rule-strong)] sm:grid-cols-4">
+          {facts.map(({ label, value }) => (
+            <div key={label} className="border-b border-r border-[var(--rule-strong)] p-4">
+              <dt className="tag">{label}</dt>
+              <dd className="mt-2 text-sm font-semibold leading-snug">{value}</dd>
             </div>
           ))}
         </dl>
       </PageHeader>
 
-      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-20 lg:grid-cols-[1.5fr_1fr]">
-        <div>
-          <p className="eyebrow">About this course</p>
-          <p data-reveal className="mt-6 whitespace-pre-line text-lg leading-relaxed text-white/75">
-            {course.description}
-          </p>
-
-          {tools.length > 0 && (
-            <>
-              <p className="eyebrow mt-16">Software you will master</p>
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                {tools.map((tool) => (
-                  <span key={tool} data-reveal className="glass rounded-full px-5 py-2.5 text-sm font-semibold">
-                    {tool}
-                  </span>
-                ))}
-              </div>
-            </>
-          )}
-
-          {modules.length > 0 && (
-            <>
-              <p className="eyebrow mt-16">Course modules</p>
-              <div className="relative mt-8 space-y-4 pl-12">
-                <span className="absolute bottom-4 left-[1.05rem] top-4 w-px bg-white/10" />
-                <span data-progress className="absolute bottom-4 left-[1.05rem] top-4 w-px origin-top" style={{ background: accent }} />
-                {modules.map((mod, i) => (
-                  <details key={mod.title} data-reveal className="glass group relative rounded-2xl p-5" open={i === 0}>
-                    <summary className="flex cursor-pointer list-none items-center gap-4 text-lg font-semibold">
-                      <span
-                        className="mono absolute -left-12 flex h-9 w-9 items-center justify-center rounded-full border bg-[#0d0a0c] text-xs"
-                        style={{ borderColor: `${accent}88`, color: accent }}
-                      >
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      {mod.title}
-                      <span className="ml-auto text-2xl font-light text-white/40 transition-transform duration-300 group-open:rotate-45">+</span>
-                    </summary>
-                    <ul className="mt-4 space-y-2.5">
-                      {mod.points.map((point) => (
-                        <li key={point} className="flex gap-3 text-sm text-white/70">
-                          <CheckCircle2 size={16} className="mt-0.5 shrink-0" style={{ color: accent }} />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-
-        <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-          {course.batches.length > 0 && (
-            <div className="glass rounded-[1.8rem] p-6">
-              <p className="font-display text-xl font-bold">Upcoming batches</p>
-              <ul className="mt-4 divide-y divide-white/10">
-                {course.batches.map((batch) => (
-                  <li key={batch.id} className="flex items-center justify-between gap-4 py-3.5 text-sm">
-                    <span>
-                      <span className="block font-semibold">Starts {formatDate(batch.startDate)}</span>
-                      {batch.timing && <span className="text-white/50">{batch.timing}</span>}
-                    </span>
-                    <span
-                      className="mono rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em]"
-                      style={{ color: accent, borderColor: `${accent}55`, background: `${accent}14` }}
-                    >
-                      {batch.status === "ONGOING" ? "Ongoing" : "Upcoming"}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+      <section className="paper border-t border-[var(--rule)]">
+        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-14 px-5 py-16 lg:grid-cols-[1.45fr_1fr] lg:py-24">
+          <div>
+            <div className="sheet">
+              <span>
+                <b>01</b>&nbsp;&nbsp;About this course
+              </span>
             </div>
-          )}
-          <InquiryForm courses={courses} defaultCourseId={course.id} title="Enquire about this course" />
-        </aside>
+            <p data-reveal className="mt-6 whitespace-pre-line text-lg leading-relaxed text-[var(--fg)]">
+              {course.description}
+            </p>
+
+            {tools.length > 0 && (
+              <>
+                <div className="sheet mt-16">
+                  <span>
+                    <b>02</b>&nbsp;&nbsp;Software you will use
+                  </span>
+                  <span>{String(tools.length).padStart(2, "0")}</span>
+                </div>
+                <ul className="mt-2">
+                  {tools.map((tool) => (
+                    <li key={tool} data-reveal className="display border-b border-[var(--rule)] py-3 text-3xl sm:text-4xl">
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+
+            {modules.length > 0 && (
+              <>
+                <div className="sheet mt-16">
+                  <span>
+                    <b>03</b>&nbsp;&nbsp;Course modules
+                  </span>
+                  <span>{String(modules.length).padStart(2, "0")}</span>
+                </div>
+                <div className="relative">
+                  <span data-progress className="absolute bottom-0 left-0 top-0 w-0.5 origin-top bg-[var(--accent)]" />
+                  {modules.map((mod, i) => (
+                    <details key={mod.title} data-reveal className="group border-b border-[var(--rule)] pl-6" open={i === 0}>
+                      <summary className="flex cursor-pointer list-none items-baseline gap-5 py-5">
+                        <span className="mono text-xs text-[var(--faint)]">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="display d3 flex-1">{mod.title}</span>
+                        <span className="mono text-xl leading-none text-[var(--accent)] transition-transform duration-300 group-open:rotate-45">+</span>
+                      </summary>
+                      <ul className="space-y-2.5 pb-6 pl-10">
+                        {mod.points.map((point) => (
+                          <li key={point} className="flex gap-3 text-[0.95rem] leading-relaxed text-[var(--muted)]">
+                            <i className="mt-[0.7em] h-px w-4 shrink-0 bg-[var(--rule-strong)]" />
+                            {point}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+
+          <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
+            {course.batches.length > 0 && (
+              <div className="frame p-6">
+                <p className="tag">Batches open now</p>
+                <ul className="mt-2">
+                  {course.batches.map((batch) => (
+                    <li key={batch.id} className="flex items-center justify-between gap-4 border-b border-[var(--rule)] py-3.5 text-sm last:border-b-0">
+                      <span>
+                        <span className="block font-semibold">Starts {formatDate(batch.startDate)}</span>
+                        {batch.timing && <span className="text-[var(--muted)]">{batch.timing}</span>}
+                      </span>
+                      <span className="mono flex items-center gap-2 text-[10px] uppercase tracking-[0.14em]">
+                        <i className={`h-2 w-2 ${batch.status === "ONGOING" ? "bg-[var(--accent)]" : "border border-[var(--rule-strong)]"}`} />
+                        {batch.status === "ONGOING" ? "Ongoing" : "Upcoming"}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="border border-[var(--rule-strong)]">
+              <InquiryForm courses={courses} defaultCourseId={course.id} title="Enquire about this course" />
+            </div>
+          </aside>
+        </div>
       </section>
-    </div>
+    </>
   );
 }

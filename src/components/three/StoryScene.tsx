@@ -414,8 +414,8 @@ export default function StoryScene() {
         gl={{ antialias: true, powerPreference: "high-performance" }}
         fallback={null}
       >
-        <color attach="background" args={["#07060a"]} />
-        <fog attach="fog" args={["#07060a", 22, 60]} />
+        <color attach="background" args={["#100f0e"]} />
+        <fog attach="fog" args={["#100f0e", 22, 60]} />
         <ambientLight intensity={0.9} />
         <directionalLight position={[7, 12, 5]} intensity={2.2} color="#ffe1d6" />
         <pointLight position={[-7, 4, -5]} intensity={90} color="#ff3d2e" />

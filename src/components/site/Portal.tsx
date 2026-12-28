@@ -1,155 +1,152 @@
-import { Award, CalendarDays, CheckCircle2, FileText, PlayCircle, Video } from "lucide-react";
-import { Spotlight } from "./Interactive";
+"use client";
+
+import { useState } from "react";
+
+const notes = [
+  { title: "Today's class", body: "Your timetable, with the join link live when class starts and the recording afterwards." },
+  { title: "Attendance", body: "Marked for every class, so you always know where you stand." },
+  { title: "Tests", body: "Timed tests per module. The score is on screen the moment you submit." },
+  { title: "Fees", body: "Instalments, due dates and a printable receipt for every payment." },
+  { title: "Certificate", body: "Issued in your account when you finish. Anyone can verify it by its number." },
+];
+
+const scores = [62, 78, 55, 90, 84];
 
 /**
- * Animated preview of the student portal. The figures shown are sample screen content
- * that illustrates the features, not statistics about the institute.
+ * An annotated drawing of the student account. The screen content is a sample that
+ * shows what each part does; the numbers are examples, not institute statistics.
  */
 export function Portal() {
-  const bars = [62, 78, 55, 90, 84];
+  const [on, setOn] = useState(0);
+
+  const block = (i: number, extra = "") =>
+    `relative border bg-[#fbf9f4] p-4 transition-colors duration-300 ${on === i ? "border-[var(--accent)]" : "border-[rgba(20,18,15,0.16)]"} ${extra}`;
+  const tagAt = (i: number) => (
+    <span className={`keynote absolute -left-3 -top-3 ${on === i ? "on" : ""}`} aria-hidden="true">
+      {i + 1}
+    </span>
+  );
+  const hover = (i: number) => ({ onPointerEnter: () => setOn(i) });
 
   return (
-    <section className="relative overflow-hidden py-24 lg:py-32">
-      <div className="aurora left-[-8%] top-[20%] h-[28rem] w-[28rem]" style={{ background: "#ff2d6f", opacity: 0.18 }} />
-
-      <div className="relative mx-auto max-w-7xl px-5">
-        <p className="eyebrow">Your student account</p>
-        <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
-          <h2 data-split className="max-w-3xl text-[clamp(2rem,5vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.035em]">
-            One login for your <span className="ember-text">whole course.</span>
-          </h2>
-          <p data-reveal className="max-w-sm text-base leading-relaxed text-white/60">
-            Classes, study material, tests, fees and your certificate live in one place, on your phone or laptop.
-          </p>
+    <section className="paper-2 relative overflow-hidden py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-5">
+        <div className="sheet">
+          <span>
+            <b>S-401</b>&nbsp;&nbsp;Student account
+          </span>
+          <span className="hidden sm:inline">Keynotes 1 to 5</span>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-6 lg:grid-rows-2">
-          {/* Live class */}
-          <div data-reveal className="lg:col-span-3">
-            <Spotlight tilt={3} className="course-card h-full p-7" style={{ "--accent": "#ff4a3d" } as React.CSSProperties}>
-              <div className="flex items-center justify-between">
-                <span className="mono flex items-center gap-2 text-[11px] tracking-[0.2em] text-white/60">
-                  <i className="live-dot h-2 w-2 rounded-full bg-[#ff3d2e]" /> LIVE CLASS
-                </span>
-                <Video size={18} className="text-white/40" />
-              </div>
-              <h3 className="mt-6 text-2xl font-bold tracking-[-0.02em]">Join live classes in one tap</h3>
-              <p className="mt-2 max-w-md text-sm leading-relaxed text-white/55">
-                Your timetable shows every online and classroom session of your batch, with the join link ready when class starts.
-              </p>
-              <div className="mt-7 space-y-2.5">
-                {[
-                  { t: "Lighting design in DIALux", d: "Today · 1:00 PM", live: true },
-                  { t: "Cable sizing & voltage drop", d: "Tomorrow · 1:00 PM", live: false },
-                ].map((row) => (
-                  <div key={row.t} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-black/30 p-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-[var(--ember-3)]">
-                      <CalendarDays size={18} />
+        <div className="mt-8 grid gap-x-16 gap-y-12 lg:grid-cols-[0.85fr_1.3fr]">
+          <div>
+            <h2 data-split className="d2">
+              One login runs your <span className="accent">whole course.</span>
+            </h2>
+            <ol className="mt-10">
+              {notes.map((n, i) => (
+                <li key={n.title}>
+                  <button
+                    type="button"
+                    onPointerEnter={() => setOn(i)}
+                    onFocus={() => setOn(i)}
+                    onClick={() => setOn(i)}
+                    aria-pressed={on === i}
+                    className="flex w-full items-start gap-4 border-t border-[var(--rule)] py-4 text-left"
+                  >
+                    <span className={`keynote mt-0.5 ${on === i ? "on" : ""}`}>{i + 1}</span>
+                    <span>
+                      <span className="display block text-xl">{n.title}</span>
+                      <span className={`grid text-sm leading-relaxed text-[var(--muted)] transition-[grid-template-rows,opacity] duration-300 ${on === i ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                        <span className="overflow-hidden">
+                          <span className="block pt-1.5">{n.body}</span>
+                        </span>
+                      </span>
                     </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-semibold">{row.t}</span>
-                      <span className="mono text-[11px] text-white/45">{row.d}</span>
-                    </span>
-                    {row.live ? (
-                      <span className="ember-bg rounded-full px-4 py-1.5 text-xs font-semibold">Join</span>
-                    ) : (
-                      <span className="mono text-[10px] tracking-[0.14em] text-white/35">UPCOMING</span>
-                    )}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* The drawing */}
+          <div data-reveal aria-hidden="true">
+            <div className="frame bg-[var(--paper)] p-3 text-[#14120f] sm:p-5">
+              <div className="mono flex items-center justify-between bg-[#14120f] px-4 py-2.5 text-[10px] uppercase tracking-[0.14em] text-[#f3efe7]">
+                <span>BIMyug / Student</span>
+                <span className="hidden sm:inline">Batch: Electrical MEP · Evening</span>
+              </div>
+
+              <div className="mt-6 grid gap-6 sm:grid-cols-6">
+                <div className={block(0, "sm:col-span-6")} {...hover(0)}>
+                  {tagAt(0)}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="mono flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-[#c41d14]">
+                        <i className="live-dot h-2 w-2 bg-[#d32118]" /> Live now
+                      </p>
+                      <p className="mt-1.5 text-base font-semibold">Lighting design in DIALux</p>
+                      <p className="mono mt-0.5 text-[11px] text-[#736c60]">Today · 7:00 PM · Module 3</p>
+                    </div>
+                    <span className="mono bg-[#d32118] px-5 py-2.5 text-[11px] uppercase tracking-[0.14em] text-white">Join class</span>
                   </div>
-                ))}
-              </div>
-            </Spotlight>
-          </div>
+                </div>
 
-          {/* Attendance ring */}
-          <div data-reveal className="lg:col-span-1">
-            <Spotlight tilt={3} className="course-card flex h-full flex-col items-center justify-center p-7 text-center" style={{ "--accent": "#4ade80" } as React.CSSProperties}>
-              <div className="relative h-28 w-28">
-                <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-                  <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,.1)" strokeWidth="8" fill="none" />
-                  <circle cx="50" cy="50" r="42" stroke="#4ade80" strokeWidth="8" strokeLinecap="round" fill="none" pathLength={100} strokeDasharray="92 100" style={{ filter: "drop-shadow(0 0 8px #4ade80aa)" }} />
-                </svg>
-                <span className="absolute inset-0 grid place-items-center font-display text-2xl font-bold">
-                  <span>
-                    <span data-count="92">92</span>%
-                  </span>
-                </span>
-              </div>
-              <p className="mt-5 text-sm font-semibold">Attendance</p>
-              <p className="mono mt-1 text-[10px] tracking-[0.14em] text-white/40">TRACKED PER CLASS</p>
-            </Spotlight>
-          </div>
-
-          {/* Test scores */}
-          <div data-reveal className="lg:col-span-2">
-            <Spotlight tilt={3} className="course-card flex h-full flex-col p-7" style={{ "--accent": "#ffc247" } as React.CSSProperties}>
-              <p className="mono text-[11px] tracking-[0.2em] text-white/60">TESTS</p>
-              <h3 className="mt-3 text-xl font-bold tracking-[-0.02em]">See your score the moment you submit</h3>
-              <div className="mt-auto flex h-36 items-end gap-3 pt-6">
-                {bars.map((h, i) => (
-                  <div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-                    <span className="w-full rounded-t-lg" style={{ height: `${h * 0.8}%`, background: `linear-gradient(180deg, #ffc247, #ff6a3d${i === 3 ? "" : "55"})` }} />
-                    <span className="mono text-[10px] text-white/40">M{i + 1}</span>
+                <div className={block(1, "sm:col-span-3")} {...hover(1)}>
+                  {tagAt(1)}
+                  <p className="mono text-[10px] uppercase tracking-[0.14em] text-[#736c60]">Attendance</p>
+                  <p className="display mt-2 text-4xl">
+                    22<span className="text-[#736c60]"> / 24</span>
+                  </p>
+                  <div className="mt-3 grid grid-cols-12 gap-1">
+                    {Array.from({ length: 24 }, (_, k) => (
+                      <i key={k} className={`aspect-square ${k === 7 || k === 15 ? "border border-[#14120f]/40" : "bg-[#14120f]"}`} />
+                    ))}
                   </div>
-                ))}
-              </div>
-            </Spotlight>
-          </div>
-
-          {/* Study material */}
-          <div data-reveal className="lg:col-span-2">
-            <Spotlight tilt={3} className="course-card h-full p-7" style={{ "--accent": "#38d6ff" } as React.CSSProperties}>
-              <p className="mono text-[11px] tracking-[0.2em] text-white/60">STUDY MATERIAL</p>
-              <h3 className="mt-3 text-xl font-bold tracking-[-0.02em]">Recordings and notes, module by module</h3>
-              <ul className="mt-6 space-y-2.5 text-sm">
-                {[
-                  { icon: PlayCircle, t: "Load calculation walkthrough" },
-                  { icon: FileText, t: "Panel schedule template" },
-                  { icon: PlayCircle, t: "Revit MEP: cable trays" },
-                ].map(({ icon: Icon, t }) => (
-                  <li key={t} className="flex items-center gap-3 rounded-xl bg-white/[0.04] px-3.5 py-2.5 text-white/80">
-                    <Icon size={16} className="text-[#38d6ff]" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </Spotlight>
-          </div>
-
-          {/* Fees */}
-          <div data-reveal className="lg:col-span-2">
-            <Spotlight tilt={3} className="course-card flex h-full flex-col p-7" style={{ "--accent": "#b89bff" } as React.CSSProperties}>
-              <p className="mono text-[11px] tracking-[0.2em] text-white/60">FEES</p>
-              <h3 className="mt-3 text-xl font-bold tracking-[-0.02em]">Every receipt and your balance, always visible</h3>
-              <div className="mt-auto pt-6">
-                <div className="h-2.5 overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full w-2/3 rounded-full" style={{ background: "linear-gradient(90deg, #b89bff, #ff5c93)" }} />
                 </div>
-                <div className="mono mt-3 flex justify-between text-[11px] text-white/50">
-                  <span>PAID</span>
-                  <span>BALANCE</span>
-                </div>
-              </div>
-            </Spotlight>
-          </div>
 
-          {/* Certificate */}
-          <div data-reveal className="lg:col-span-2">
-            <Spotlight tilt={5} className="course-card h-full p-7" style={{ "--accent": "#ff7a59" } as React.CSSProperties}>
-              <p className="mono text-[11px] tracking-[0.2em] text-white/60">CERTIFICATE</p>
-              <div className="shine relative mt-5 overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-white to-[#ffe9e2] p-5 text-[#1b1113]">
-                <div className="flex items-center justify-between">
-                  <Award size={22} className="text-[#d32118]" />
-                  <span className="mono flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
-                    <CheckCircle2 size={12} /> VERIFIED
-                  </span>
+                <div className={block(2, "sm:col-span-3")} {...hover(2)}>
+                  {tagAt(2)}
+                  <p className="mono text-[10px] uppercase tracking-[0.14em] text-[#736c60]">Test scores, %</p>
+                  <div className="mt-3 flex h-[6.2rem] items-end gap-2">
+                    {scores.map((v, k) => (
+                      <div key={k} className="flex h-full flex-1 flex-col items-center justify-end gap-1">
+                        <span className="mono text-[10px]">{v}</span>
+                        <span className={`w-full ${k === scores.length - 1 ? "bg-[#d32118]" : "bg-[#14120f]"}`} style={{ height: `${v * 0.62}%` }} />
+                        <span className="mono text-[9px] text-[#736c60]">M{k + 1}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <p className="mono mt-4 text-[9px] tracking-[0.3em] text-[#b81c15]">CERTIFICATE OF COMPLETION</p>
-                <p className="mt-1 font-display text-lg font-bold">Your Name</p>
-                <p className="text-xs text-black/55">Electrical MEP Design</p>
+
+                <div className={block(3, "sm:col-span-3")} {...hover(3)}>
+                  {tagAt(3)}
+                  <p className="mono text-[10px] uppercase tracking-[0.14em] text-[#736c60]">Fees</p>
+                  <div className="mt-3 flex h-3 border border-[#14120f]">
+                    <span className="w-2/3 bg-[#14120f]" />
+                  </div>
+                  <div className="mono mt-2 flex justify-between text-[10px] uppercase tracking-[0.1em]">
+                    <span>2 of 3 paid</span>
+                    <span className="text-[#736c60]">Next due 05 Mar</span>
+                  </div>
+                  <p className="mono mt-3 border-t border-dashed border-[#14120f]/30 pt-2 text-[10px] uppercase tracking-[0.1em] text-[#736c60]">Receipt ready to print</p>
+                </div>
+
+                <div className={block(4, "sm:col-span-3")} {...hover(4)}>
+                  {tagAt(4)}
+                  <p className="mono text-[10px] uppercase tracking-[0.14em] text-[#736c60]">Certificate</p>
+                  <div className="mt-3 border border-[#14120f] p-3">
+                    <p className="mono text-[8px] uppercase tracking-[0.2em] text-[#c41d14]">Certificate of completion</p>
+                    <p className="display mt-1 text-xl">Your name</p>
+                    <p className="mono mt-2 flex justify-between text-[9px] uppercase tracking-[0.1em] text-[#736c60]">
+                      <span>No. BY-0000</span>
+                      <span>Verified</span>
+                    </p>
+                  </div>
+                </div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-white/55">Download it from your account. Anyone can verify it online with its number.</p>
-            </Spotlight>
+            </div>
+            <p className="tag mt-4">Sample screen. Names and figures are examples.</p>
           </div>
         </div>
       </div>

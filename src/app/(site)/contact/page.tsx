@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone } from "lucide-react";
 import { db } from "@/lib/db";
 import { site } from "@/lib/site";
 import { PageHeader } from "@/components/site/PageHeader";
@@ -15,41 +14,36 @@ export default async function ContactPage() {
   });
 
   const details = [
-    { icon: Phone, label: "Phone", value: site.phone, accent: "#ff7a59" },
-    { icon: Mail, label: "Email", value: site.email, accent: "#38d6ff" },
-    { icon: MapPin, label: "Address", value: site.address, accent: "#ffc247" },
+    { label: "Phone", value: site.phone },
+    { label: "Email", value: site.email },
+    { label: "Address", value: site.address },
   ];
 
   return (
     <>
       <PageHeader
+        sheet="C-500"
         eyebrow="Contact"
         title={
           <>
-            Send us your <span className="ember-text">inquiry.</span>
+            Send us your <span className="accent">inquiry.</span>
           </>
         }
         body="Fill in the form and a counsellor will call you with course, batch and fee details."
       />
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-[1fr_1.2fr]">
-        <ul className="space-y-4">
-          {details.map(({ icon: Icon, label, value, accent }) => (
-            <li key={label} data-reveal className="glass flex items-start gap-5 rounded-3xl p-6">
-              <span
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
-                style={{ color: accent, background: `${accent}1f`, boxShadow: `0 0 30px -8px ${accent}` }}
-              >
-                <Icon size={20} />
-              </span>
-              <span>
-                <span className="mono block text-[10px] uppercase tracking-[0.2em] text-white/45">{label}</span>
-                <span className="mt-1 block text-lg font-semibold">{value}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <div data-reveal>
-          <InquiryForm courses={courses} title="Inquiry form" />
+      <section className="paper border-t border-[var(--rule)]">
+        <div className="mx-auto grid max-w-7xl gap-x-16 gap-y-12 px-5 py-16 lg:grid-cols-[1fr_1.15fr] lg:py-24">
+          <dl>
+            {details.map(({ label, value }) => (
+              <div key={label} data-reveal className="border-t border-[var(--rule-strong)] py-7">
+                <dt className="tag">{label}</dt>
+                <dd className={`display mt-3 text-3xl sm:text-4xl ${label === "Email" ? "lowercase" : ""}`}>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div data-reveal className="border border-[var(--rule-strong)]">
+            <InquiryForm courses={courses} title="Inquiry form" />
+          </div>
         </div>
       </section>
     </>

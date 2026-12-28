@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /** Pulls its child toward the pointer while hovered. */
-export function Magnetic({ children, strength = 0.3 }: { children: React.ReactNode; strength?: number }) {
+export function Magnetic({ children, strength = 0.25 }: { children: React.ReactNode; strength?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
 
   function onMove(e: React.PointerEvent<HTMLSpanElement>) {
@@ -27,82 +27,42 @@ export function Magnetic({ children, strength = 0.3 }: { children: React.ReactNo
   );
 }
 
-/** Tracks the pointer for the CSS spotlight (--mx / --my) and tilts the card in 3D. */
-export function Spotlight({
-  children,
-  className = "",
-  style,
-  tilt = 6,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
-  tilt?: number;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  function onMove(e: React.PointerEvent<HTMLDivElement>) {
-    const el = ref.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--mx", `${x * 100}%`);
-    el.style.setProperty("--my", `${y * 100}%`);
-    if (e.pointerType === "mouse" && tilt) {
-      el.style.transform = `perspective(1100px) rotateY(${(x - 0.5) * tilt}deg) rotateX(${(0.5 - y) * tilt}deg)`;
-    }
-  }
-
-  return (
-    <div
-      ref={ref}
-      onPointerMove={onMove}
-      onPointerLeave={() => ref.current && (ref.current.style.transform = "")}
-      style={style}
-      className={`transition-transform duration-300 ease-out will-change-transform ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
-/** Dot + ring cursor for mouse users. Grows over links; shows a label over [data-cursor] elements. */
-export function Cursor() {
-  const dot = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
+/**
+ * The square "pickbox" of a CAD pointer. It trails the native crosshair, widens over
+ * anything clickable and shows a word over elements that set data-cursor.
+ */
+export function Pickbox() {
+  const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const pos = { x: -100, y: -100, rx: -100, ry: -100 };
+    const pos = { x: -100, y: -100, bx: -100, by: -100 };
     let raf = 0;
     let shown = false;
 
     const onMove = (e: PointerEvent) => {
+      const el = box.current;
+      if (!el) return;
       pos.x = e.clientX;
       pos.y = e.clientY;
-      if (!shown && dot.current && ring.current) {
+      if (!shown) {
         shown = true;
-        pos.rx = pos.x;
-        pos.ry = pos.y;
-        dot.current.style.opacity = "1";
-        ring.current.style.opacity = "1";
+        pos.bx = pos.x;
+        pos.by = pos.y;
+        el.style.opacity = "1";
       }
-      const target = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor], a, button, summary, input, select, textarea");
-      const el = ring.current;
-      if (!el) return;
+      const target = (e.target as HTMLElement).closest<HTMLElement>("[data-cursor], a, button, summary");
       const label = target?.closest<HTMLElement>("[data-cursor]")?.dataset.cursor;
       el.classList.toggle("is-view", !!label);
       el.classList.toggle("is-link", !!target && !label);
       el.textContent = label ?? "";
     };
     const loop = () => {
-      pos.rx += (pos.x - pos.rx) * 0.18;
-      pos.ry += (pos.y - pos.ry) * 0.18;
-      if (dot.current) dot.current.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
-      if (ring.current) ring.current.style.transform = `translate(${pos.rx}px, ${pos.ry}px)`;
+      pos.bx += (pos.x - pos.bx) * 0.2;
+      pos.by += (pos.y - pos.by) * 0.2;
+      if (box.current) box.current.style.transform = `translate(${pos.bx}px, ${pos.by}px)`;
       raf = requestAnimationFrame(loop);
     };
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -113,10 +73,5 @@ export function Cursor() {
     };
   }, []);
 
-  return (
-    <>
-      <div ref={ring} className="cursor-ring" aria-hidden="true" />
-      <div ref={dot} className="cursor-dot" aria-hidden="true" />
-    </>
-  );
+  return <div ref={box} className="pickbox" aria-hidden="true" />;
 }

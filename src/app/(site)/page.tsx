@@ -1,40 +1,32 @@
 import Link from "next/link";
-import { ArrowRight, Award, BookOpenCheck, FolderKanban, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { db } from "@/lib/db";
 import { site } from "@/lib/site";
 import { StoryZone } from "@/components/site/StoryZone";
-import { CourseCard } from "@/components/site/CourseCard";
+import { CourseSchedule } from "@/components/site/CourseSchedule";
+import { ExplodedIso } from "@/components/site/ExplodedIso";
 import { InquiryForm } from "@/components/site/InquiryForm";
 import { Journey } from "@/components/site/Journey";
 import { Portal } from "@/components/site/Portal";
-import { Magnetic, Spotlight } from "@/components/site/Interactive";
 
 const tools = ["Autodesk Revit", "Navisworks", "AutoCAD", "Dynamo", "BIM 360 / ACC", "Revit MEP", "DIALux", "HAP"];
 
-const reasons = [
+const notes = [
   {
-    icon: FolderKanban,
-    title: "Project-based learning",
-    body: "Every module ends in modelling and coordination work on a building, so you practise the way a design office works.",
-    accent: "#ff7a59",
+    title: "One building, start to finish",
+    body: "Each module adds to the same project: you model it, coordinate it and take out the drawings yourself, the way a design office does.",
   },
   {
-    icon: Users,
-    title: "Small, focused batches",
-    body: "Fixed batch timings with limited seats, so every learner gets attention from the trainer.",
-    accent: "#38d6ff",
+    title: "Small batches, fixed timings",
+    body: "Seats are limited in every batch, so the trainer has time to open your file and correct your model, not only the demo one.",
   },
   {
-    icon: BookOpenCheck,
-    title: "Tests and assignments",
-    body: "Regular tests and reviewed assignments show where you stand before you move to the next module.",
-    accent: "#ffc247",
+    title: "Tested after every module",
+    body: "A timed test and a reviewed assignment close each module. You see what you have not understood before the next one starts.",
   },
   {
-    icon: Award,
-    title: "Verifiable certificate",
-    body: "Complete the course and download a certificate that anyone can verify online.",
-    accent: "#4ade80",
+    title: "A certificate that can be checked",
+    body: "Every certificate carries a number. Anyone who has the number can open it on this site and see that it is genuine.",
   },
 ];
 
@@ -47,16 +39,16 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Intro loader */}
+      {/* Intro */}
       <div className="intro" aria-hidden="true">
         <div className="intro-word">
           {"BIMyug".split("").map((ch, i) => (
-            <span key={i} className={i > 2 ? "ember-text" : ""} style={{ animationDelay: `${0.08 * i}s` }}>
+            <span key={i} style={{ animationDelay: `${0.07 * i}s`, color: i > 2 ? "#ff4b3a" : undefined }}>
               {ch}
             </span>
           ))}
         </div>
-        <span className="intro-bar ember-bg" />
+        <span className="intro-bar" />
       </div>
 
       <StoryZone
@@ -68,69 +60,74 @@ export default async function HomePage() {
         }}
       />
 
-      {/* Software marquee */}
-      <section className="relative overflow-hidden border-y border-white/10 py-10" aria-label="Software taught">
+      {/* Software */}
+      <section className="ink relative overflow-hidden border-y border-[var(--rule)] py-7" aria-label="Software taught">
         <div className="marquee">
           {[...tools, ...tools].map((tool, i) => (
-            <span key={i} className={`flex items-center gap-10 pr-10 font-display text-[clamp(2rem,5vw,4.4rem)] font-extrabold tracking-[-0.03em] ${i % 2 ? "outline-text" : "text-white"}`}>
+            <span key={i} className="display flex items-center gap-8 pr-8 text-[clamp(1.8rem,3.6vw,3rem)]" aria-hidden={i >= tools.length}>
               {tool}
-              <i className="ember-bg h-3 w-3 rotate-45" />
+              <i className="mono text-base not-italic text-[var(--accent)]">+</i>
             </span>
           ))}
         </div>
       </section>
 
       {/* Courses */}
-      <section className="relative overflow-hidden py-24 lg:py-32">
-        <div className="aurora right-[-6%] top-[4%] h-[30rem] w-[30rem]" style={{ background: "#ff3d2e", opacity: 0.2 }} />
-        <div className="relative mx-auto max-w-7xl px-5">
-          <p className="eyebrow">Our courses</p>
-          <div className="mt-5 flex flex-wrap items-end justify-between gap-6">
-            <h2 data-split className="max-w-3xl text-[clamp(2rem,5vw,4.2rem)] font-bold leading-[1.02] tracking-[-0.035em]">
-              A program for every <span className="ember-text">AEC discipline.</span>
+      <section className="paper relative py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5">
+          <div className="sheet">
+            <span>
+              <b>A-101</b>&nbsp;&nbsp;Course schedule
+            </span>
+            <span className="hidden sm:inline">
+              {String(courses.length).padStart(2, "0")} programs
+            </span>
+          </div>
+          <div className="mb-14 mt-8 flex flex-wrap items-end justify-between gap-6">
+            <h2 data-split className="d2 max-w-3xl">
+              A program for every <span className="accent">discipline on the job.</span>
             </h2>
-            <Magnetic>
-              <Link href="/courses" className="btn-line">
-                View all courses <ArrowRight size={16} />
-              </Link>
-            </Magnetic>
+            <Link href="/courses" className="btn-outline">
+              All courses <ArrowRight size={16} />
+            </Link>
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {courses.slice(0, 6).map((course, i) => (
-              <CourseCard key={course.id} course={course} index={i} />
-            ))}
-          </div>
+          <CourseSchedule courses={courses.slice(0, 6)} />
         </div>
       </section>
 
       {/* Why BIMyug */}
-      <section className="relative border-y border-white/10 bg-white/[0.015] py-24 lg:py-32">
-        <div className="mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[1fr_1.25fr]">
-          <div className="lg:sticky lg:top-32 lg:self-start">
-            <p className="eyebrow">Why BIMyug</p>
-            <h2 data-split className="mt-5 text-[clamp(2rem,4.6vw,3.8rem)] font-bold leading-[1.03] tracking-[-0.035em]">
-              Training built around <span className="ember-text">real project work.</span>
-            </h2>
-            <p data-reveal className="mt-6 max-w-md text-base leading-relaxed text-white/60">
-              You learn on a building, not on slides. By the end of the course you have modelled it, coordinated it and
-              documented it yourself.
-            </p>
+      <section className="paper relative border-t border-[var(--rule)] py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5">
+          <div className="sheet">
+            <span>
+              <b>G-001</b>&nbsp;&nbsp;General notes
+            </span>
+            <span className="hidden sm:inline">How we teach</span>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {reasons.map(({ icon: Icon, title, body, accent }, i) => (
-              <div key={title} data-reveal className={i % 2 ? "sm:translate-y-10" : ""}>
-                <Spotlight tilt={5} className="course-card h-full p-7" style={{ "--accent": accent } as React.CSSProperties}>
-                  <span
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl"
-                    style={{ color: accent, background: `${accent}1f`, boxShadow: `0 0 30px -8px ${accent}` }}
-                  >
-                    <Icon size={22} />
-                  </span>
-                  <h3 className="mt-7 text-xl font-bold tracking-[-0.02em]">{title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-white/55">{body}</p>
-                </Spotlight>
+          <div className="mt-8 grid gap-x-16 gap-y-14 lg:grid-cols-[1.05fr_1fr]">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <h2 data-split className="d2">
+                You learn on a building, <span className="accent">not on slides.</span>
+              </h2>
+              <div className="frame mt-10">
+                <ExplodedIso className="aspect-[262/226] w-full" />
+                <p className="tag border-t border-[var(--rule)] px-4 py-3">
+                  <span className="hidden lg:inline">Move across the figure to open the model</span>
+                  <span className="lg:hidden">Scroll to open the model</span>
+                </p>
               </div>
-            ))}
+            </div>
+            <ol className="lg:pt-3">
+              {notes.map((n, i) => (
+                <li key={n.title} data-reveal className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-t border-[var(--rule-strong)] py-8 sm:grid-cols-[5.5rem_1fr]">
+                  <span className="display text-5xl text-[var(--accent)] sm:text-6xl">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3 className="d3">{n.title}</h3>
+                    <p className="mt-3 max-w-md text-base leading-relaxed text-[var(--muted)]">{n.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
@@ -139,26 +136,30 @@ export default async function HomePage() {
       <Journey />
 
       {/* Inquiry */}
-      <section className="relative overflow-hidden py-24 lg:py-32">
-        <div className="aurora left-[5%] top-[10%] h-[26rem] w-[34rem]" style={{ background: "#ff2d2d", opacity: 0.35 }} />
-        <div className="aurora bottom-[0%] right-[0%] h-[24rem] w-[30rem]" style={{ background: "#ff9a3d", opacity: 0.22, animationDelay: "-6s" }} />
-        <div className="fine-grid absolute inset-0" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 lg:grid-cols-2">
-          <div>
-            <p className="eyebrow">Talk to us</p>
-            <h2 data-split className="mt-5 text-[clamp(2.2rem,5.4vw,4.6rem)] font-bold leading-[1] tracking-[-0.04em]">
-              Not sure which course <span className="ember-text">fits you?</span>
-            </h2>
-            <p data-reveal className="mt-6 max-w-md text-base leading-relaxed text-white/65">
-              Leave your number. A counsellor will understand your background and suggest the right program and batch.
-            </p>
-            <div data-reveal className="mt-10">
-              <p className="mono text-[11px] tracking-[0.2em] text-white/45">OR CALL US DIRECTLY</p>
-              <p className="mt-2 font-display text-3xl font-bold tracking-[-0.02em]">{site.phone}</p>
-            </div>
+      <section className="redblock relative overflow-hidden py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5">
+          <div className="sheet">
+            <span>
+              <b>C-501</b>&nbsp;&nbsp;Inquiry
+            </span>
+            <span className="hidden sm:inline">Reply by phone</span>
           </div>
-          <div data-reveal>
-            <InquiryForm courses={courses.map((c) => ({ id: c.id, title: c.title }))} />
+          <div className="mt-8 grid items-start gap-14 lg:grid-cols-2">
+            <div>
+              <h2 data-split className="d1">
+                Not sure which course fits you?
+              </h2>
+              <p data-reveal className="mt-7 max-w-md text-lg leading-relaxed text-[var(--muted)]">
+                Leave your number. A counsellor asks about your degree and experience, then suggests a program and a batch.
+              </p>
+              <div data-reveal className="mt-12 border-t border-[var(--rule)] pt-5">
+                <p className="tag">Or call</p>
+                <p className="display mt-2 text-5xl">{site.phone}</p>
+              </div>
+            </div>
+            <div data-reveal>
+              <InquiryForm courses={courses.map((c) => ({ id: c.id, title: c.title }))} />
+            </div>
           </div>
         </div>
       </section>

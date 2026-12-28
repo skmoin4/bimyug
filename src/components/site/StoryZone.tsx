@@ -31,7 +31,7 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
       eyebrow: "Architecture",
       title: (
         <>
-          Model the building, <span className="ember-text">don&apos;t just draw it.</span>
+          Model the building, <span className="accent">don&apos;t just draw it.</span>
         </>
       ),
       body: "Start from levels and grids, then raise walls, floors, facades and stairs in Revit. Every plan, section and schedule comes out of one model.",
@@ -44,7 +44,7 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
       eyebrow: "Structure",
       title: (
         <>
-          See the skeleton <span className="ember-text">that holds it up.</span>
+          See the skeleton <span className="accent">that holds it up.</span>
         </>
       ),
       body: "Strip the facade away and work on what carries the load: foundations, columns, beams, slabs and reinforcement, detailed to drawing standard.",
@@ -57,15 +57,15 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
       eyebrow: "MEP Services",
       title: (
         <>
-          Route every duct, <span className="ember-text">pipe and cable.</span>
+          Route every duct, <span className="accent">pipe and cable.</span>
         </>
       ),
       body: "Open the floors up and design the services inside them. Calculate loads, size the systems and model each run exactly where it will be installed.",
       chips: [
-        { label: "HVAC", color: "#38d6ff" },
-        { label: "Plumbing", color: "#4ade80" },
-        { label: "Electrical", color: "#ffc247" },
-        { label: "Fire Fighting", color: "#ff4a3d" },
+        { label: "HVAC", color: "var(--hvac)" },
+        { label: "Plumbing", color: "var(--plumb)" },
+        { label: "Electrical", color: "var(--elec)" },
+        { label: "Fire Fighting", color: "var(--fire)" },
       ],
       href: links.mep,
       cta: "MEP Design Courses",
@@ -75,7 +75,7 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
       eyebrow: "Coordination",
       title: (
         <>
-          Catch the clash <span className="ember-text">before the site does.</span>
+          Catch the clash <span className="accent">before the site does.</span>
         </>
       ),
       body: "Bring every discipline into one federated model, run clash detection, and resolve conflicts on screen instead of on site.",
@@ -124,80 +124,77 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
     }`;
 
   return (
-    <section ref={zone} className="relative h-[620vh]" aria-label="Explore the BIM model">
+    <section ref={zone} className="ink relative h-[620vh]" aria-label="Explore the BIM model">
       <div className="sticky top-0 h-svh overflow-hidden">
         <StoryScene />
 
         {/* Readability scrims: left on desktop, bottom on phones */}
-        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#07060a] via-[#07060a]/70 to-transparent lg:block lg:w-[58%]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#07060a] via-[#07060a]/95 via-55% to-transparent lg:hidden" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#07060a] to-transparent" />
+        <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#100f0e] via-[#100f0e]/70 to-transparent lg:block lg:w-[58%]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-[#100f0e] via-[#100f0e]/95 via-55% to-transparent lg:hidden" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#100f0e] to-transparent" />
 
         <div className="relative mx-auto flex h-full max-w-7xl items-end px-5 pb-24 lg:items-center lg:pb-0">
           <div className="grid w-full lg:max-w-[52%]">
             {/* Hero */}
             <div className={panel(0)}>
-              <p className="hero-rise glass mono hidden w-fit rounded-full px-4 py-1.5 sm:block text-[11px] tracking-[0.14em] text-white/70" style={{ animationDelay: "1.55s" }}>
-                {site.legacy.toUpperCase()}
+              <p className="hero-rise tag hidden sm:block" style={{ animationDelay: "1.5s" }}>
+                {site.legacy}
               </p>
-              <h1 className="mt-5 text-[clamp(2.4rem,5.1vw,4.7rem)] lg:whitespace-nowrap font-extrabold leading-[0.98] tracking-[-0.04em]">
-                <span className="block overflow-hidden pb-1">
-                  <span className="hero-line block" style={{ animationDelay: "1.6s" }}>
+              <h1 className="mt-5 text-[clamp(3rem,6.6vw,6.4rem)] leading-[0.88]">
+                <span className="block overflow-hidden">
+                  <span className="hero-line block" style={{ animationDelay: "1.5s" }}>
                     Where engineers
                   </span>
                 </span>
-                <span className="block overflow-hidden pb-1">
-                  <span className="hero-line block" style={{ animationDelay: "1.72s" }}>
-                    become <span className="ember-text">BIM</span>
+                <span className="block overflow-hidden">
+                  <span className="hero-line block" style={{ animationDelay: "1.6s" }}>
+                    become <span className="accent">BIM</span>
                   </span>
                 </span>
-                <span className="block overflow-hidden pb-3">
-                  <span className="hero-line ember-text block" style={{ animationDelay: "1.84s" }}>
+                <span className="block overflow-hidden pb-2">
+                  <span className="hero-line block" style={{ animationDelay: "1.7s" }}>
                     professionals.
                   </span>
                 </span>
               </h1>
-              <p className="hero-rise mt-5 max-w-md text-base leading-relaxed text-white/65 lg:text-lg" style={{ animationDelay: "2.05s" }}>
-                {site.tagline}. Project-based BIM and MEP design training for architects and civil, mechanical and
-                electrical engineers.
+              <p className="hero-rise mt-5 max-w-md text-base leading-relaxed text-[var(--muted)] lg:text-lg" style={{ animationDelay: "1.9s" }}>
+                BIM and MEP design training for architects and civil, mechanical and electrical engineers. You learn by
+                modelling one building from the first grid line to the clash report.
               </p>
-              <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "2.2s" }}>
+              <div className="hero-rise mt-8 flex flex-wrap gap-3" style={{ animationDelay: "2.05s" }}>
                 <Magnetic>
-                  <Link href="/courses" className="btn-ember">
-                    Explore Courses <ArrowRight size={18} />
+                  <Link href="/courses" className="btn-solid">
+                    See the courses <ArrowRight size={16} />
                   </Link>
                 </Magnetic>
                 <Magnetic>
-                  <Link href="/contact" className="btn-line">
-                    Request a Call Back
+                  <Link href="/contact" className="btn-outline">
+                    Request a call back
                   </Link>
                 </Magnetic>
               </div>
             </div>
-
             {/* Chapters */}
             {story.map((c, i) => (
               <div key={c.index} className={panel(i + 1)}>
-                <p className="eyebrow">
-                  {c.index} / {c.eyebrow}
+                <p className="tag flex items-center gap-3">
+                  <span className="text-[var(--accent)]">{c.index}</span>
+                  <i className="h-px w-8 bg-[var(--rule-strong)]" />
+                  {c.eyebrow}
                 </p>
-                <h2 className="mt-5 text-[clamp(2rem,4.4vw,3.7rem)] font-bold leading-[1.04] tracking-[-0.035em]">{c.title}</h2>
-                <p className="mt-5 max-w-md text-base leading-relaxed text-white/65">{c.body}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
+                <h2 className="mt-5 text-[clamp(2.4rem,4.7vw,4.4rem)] leading-[0.9]">{c.title}</h2>
+                <p className="mt-5 max-w-md text-base leading-relaxed text-[var(--muted)]">{c.body}</p>
+                <ul className="mono mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[11px] uppercase tracking-[0.1em] text-[var(--fg)]">
                   {c.chips.map((chip) => (
-                    <span key={chip.label} className="glass mono flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[11px] text-white/80">
-                      {chip.color && <i className="h-2 w-2 rounded-full" style={{ background: chip.color, boxShadow: `0 0 10px ${chip.color}` }} />}
+                    <li key={chip.label} className="flex items-center gap-2">
+                      <i className="h-2 w-2" style={{ background: chip.color ?? "var(--rule-strong)" }} />
                       {chip.label}
-                    </span>
+                    </li>
                   ))}
-                </div>
-                <Link
-                  href={c.href}
-                  tabIndex={active === i + 1 ? 0 : -1}
-                  className="group mt-7 inline-flex items-center gap-2 border-b border-white/25 pb-1 text-sm font-semibold hover:border-[var(--ember-2)]"
-                >
+                </ul>
+                <Link href={c.href} tabIndex={active === i + 1 ? 0 : -1} className="link-line group mt-8">
                   {c.cta}
-                  <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>
               </div>
             ))}
@@ -211,7 +208,7 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
               <span className={`mono text-[10px] uppercase tracking-[0.2em] transition-all ${active === i ? "text-white" : "text-white/0 group-hover:text-white/60"}`}>
                 {c.label}
               </span>
-              <span className={`h-px transition-all duration-500 ${active === i ? "w-10 bg-[var(--ember-2)]" : "w-4 bg-white/30 group-hover:w-6"}`} />
+              <span className={`h-px transition-all duration-500 ${active === i ? "w-10 bg-[var(--accent)]" : "w-4 bg-white/30 group-hover:w-6"}`} />
             </button>
           ))}
         </nav>
@@ -222,7 +219,7 @@ export function StoryZone({ links }: { links: { architecture: string; structure:
             VIEW 0{active + 1} / 05 <span className="hidden sm:inline">· {chapters[active].label.toUpperCase()}</span>
           </span>
           <span className="relative h-px flex-1 bg-white/15">
-            <span ref={bar} className="ember-bg absolute inset-0 origin-left" style={{ transform: "scaleX(0)" }} />
+            <span ref={bar} className="absolute inset-0 origin-left bg-[var(--accent)]" style={{ transform: "scaleX(0)" }} />
           </span>
           <span className={`mono flex items-center gap-2 text-[10px] tracking-[0.2em] text-white/50 transition-opacity ${active === 0 ? "opacity-100" : "opacity-0"}`}>
             SCROLL <ArrowDown size={12} className="animate-bounce" />
